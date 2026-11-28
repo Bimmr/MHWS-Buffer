@@ -69,6 +69,37 @@ function ModuleBase:should_execute_staggered(hook_name)
     return true
 end
 
+--- Check if a data table has any setting turned on (true, or a number other than -1)
+--- Keys starting with "_" are internal values (e.g. slider amounts), not settings, so they're skipped
+--- @param data_layer table The data table to check
+--- @return boolean True if any setting is turned on
+local function has_enabled_setting(data_layer)
+    for key, value in pairs(data_layer) do
+        if type(key) ~= "string" or key:sub(1, 1) ~= "_" then
+            if value == true then return true end
+            if type(value) == "number" and value ~= -1 then return true end
+            if type(value) == "table" and has_enabled_setting(value) then return true end
+        end
+    end
+    return false
+end
+
+--- Check if the module has anything to do, so hooks can return before making any game calls
+--- Also true while original values are cached, so turning a setting off still restores them
+--- The settings result is cached, call refresh_active() whenever self.data changes
+--- @return boolean True if any setting is on or any original value is waiting to be restored
+function ModuleBase:is_active()
+    if self._any_enabled == nil then
+        self._any_enabled = has_enabled_setting(self.data)
+    end
+    return self._any_enabled or next(self.old) ~= nil
+end
+
+--- Mark the cached is_active() settings result as out of date
+function ModuleBase:refresh_active()
+    self._any_enabled = nil
+end
+
 -- To be overridden in child modules
 function ModuleBase:create_hooks() end
 function ModuleBase:add_ui() end
@@ -250,6 +281,7 @@ end
 
 --- Save current configuration
 function ModuleBase:save_config()
+    self:refresh_active()
     Config.save_section({
         [self.title] = self.data
     })
@@ -258,6 +290,7 @@ end
 -- Load configuration from the config file
 function ModuleBase:load_config()
     Utils.update_table_with_existing_table(self.data, Config.get_section(self.title))
+    self:refresh_active()
 end
 
 --- Load cached values from file

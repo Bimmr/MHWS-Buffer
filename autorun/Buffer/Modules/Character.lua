@@ -249,21 +249,11 @@ function Module.create_hooks()
     end)
 
 
-    -- Check conditions and apply immunities to certain conditions that are handled differently
-    -- Driven from re.on_frame (matching how this was verified to work in DevTester) rather than
-    -- the cHunterStatus:update hook, since the hook's "this" did not reliably behave the same way
-    re.on_frame(function()
-        local character = Utils.get_master_character()
-        if not character then return end
-        local status = character:get_HunterStatus()
-        if not status then return end
-        local conditions = status:get_BadConditions()
-        if not conditions then return end
-
-    end)
-
     -- Animation related conditions need to be set as immune otherwise the animation will still play
      sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method("update"), function(args)
+        local conditions_data = Module.data.blights_and_conditions.conditions
+        if not (conditions_data.all or conditions_data.stun or conditions_data.paralyze or conditions_data.sticky or conditions_data.frozen) then return end
+
         local managed = sdk.to_managed_object(args[2])
         if not managed:get_type_definition():is_a("app.HunterCharacter") then return end
         if not managed:get_IsMaster() then return end
@@ -275,6 +265,7 @@ function Module.create_hooks()
 
     Module:init_stagger("character_status_update", 5)
     sdk.hook(sdk.find_type_definition("app.cHunterStatus"):get_method("update"), function(args)
+        if not Module:is_active() then return end
         local managed = sdk.to_managed_object(args[2])
         if not managed:get_type_definition():is_a("app.cHunterStatus") then return end
         if managed:get_IsMaster() == false then return end -- Makes sure it's the player but....
@@ -457,25 +448,21 @@ function Module.create_hooks()
          -- Stun is handled differently
         if Module.data.blights_and_conditions.conditions.stun or Module.data.blights_and_conditions.conditions.all then
             local stun = conditions:get_field("_Stun")
-            log.debug("Setting Stun to immune")
             stun:set_IsImmune(true)
         end
         -- Paralyze is handled differently
         if Module.data.blights_and_conditions.conditions.paralyze or Module.data.blights_and_conditions.conditions.all then
             local paralyze = conditions:get_field("_Paralyze")
-            log.debug("Setting Paralyze to immune")
             paralyze:set_IsImmune(true)
         end
         -- Sticky is handled differently
         if Module.data.blights_and_conditions.conditions.sticky or Module.data.blights_and_conditions.conditions.all then
             local sticky = conditions:get_field("_Sticky")
-            log.debug("Setting Sticky to immune")
             sticky:set_IsImmune(true)
         end
         -- Frozen is handled differently
         if Module.data.blights_and_conditions.conditions.frozen or Module.data.blights_and_conditions.conditions.all then
             local frozen = conditions:get_field("_Frozen")
-            log.debug("Setting Frozen to immune")
             frozen:set_IsImmune(true)
         end
    end
@@ -496,26 +483,22 @@ function Module.create_hooks()
 
     -- Invincibility
     sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method("update"), function(args)
+        if not Module.data.invincible then return end
         local managed = sdk.to_managed_object(args[2])
         if not managed:get_type_definition():is_a("app.HunterCharacter") then return end
         if not managed:get_IsMaster() then return end
 
-        if Module.data.invincible then
-            managed:makeInvincible()
-        end
-
+        managed:makeInvincible()
     end)
 
 
     -- Unlimited Consumables
     sdk.hook(sdk.find_type_definition("app.HunterCharacter.cHunterExtendBase"):get_method("useItem"), function(args)
+        if not Module.data.unlimited_consumables then return end
         local managed = sdk.to_managed_object(args[2])
         if not managed:get_IsMaster() then return end
 
-        if Module.data.unlimited_consumables then
-            skip_consumable_use = true
-        end
-
+        skip_consumable_use = true
     end, function(retval)
         skip_consumable_use = false
         return retval
@@ -523,35 +506,26 @@ function Module.create_hooks()
     
 
     -- Weapon holstered slinger shot
-    sdk. hook(sdk.find_type_definition("app.HunterCharacter"):get_method("shootSlinger(app.HunterDef.SLINGER_AMMO_TYPE, via.vec3, System.Nullable`1<via.vec2>)"), function(args)
-        local managed = sdk. to_managed_object(args[2])
-        if not managed: get_IsMaster() then return end
+    sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method("shootSlinger(app.HunterDef.SLINGER_AMMO_TYPE, via.vec3, System.Nullable`1<via.vec2>)"), function(args)
+        if not Module.data.unlimited_slingers then return end
+        local managed = sdk.to_managed_object(args[2])
+        if not managed:get_IsMaster() then return end
 
-        if Module.data. unlimited_slingers then
-            slinger_skip_active = true
-        end
-    end, function(retval)
-        return retval
+        slinger_skip_active = true
     end)
 
     -- Weapon out slinger shot
     sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method("shootSlinger(app.HunterDef.SLINGER_AMMO_TYPE, via.vec3, via.vec3, System.Nullable`1<via.vec2>)"), function(args)
-        local managed = sdk. to_managed_object(args[2])
-        if not managed: get_IsMaster() then return end
+        if not Module.data.unlimited_slingers then return end
+        local managed = sdk.to_managed_object(args[2])
+        if not managed:get_IsMaster() then return end
 
-        if Module.data. unlimited_slingers then
-            slinger_skip_active = true
-        end
-    end, function(retval)
-        return retval
+        slinger_skip_active = true
     end)
 
     -- Weapon holstered slinger use (called after shootSlinger for holstered weapon)
-    sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method("useSlinger"), function(args)
-        local managed = sdk.to_managed_object(args[2])
-        if not managed:get_IsMaster() then return end
-        -- Skip flag already set by shootSlinger if needed
-    end, function(retval)
+    -- The skip flag is already set by shootSlinger if needed, this only clears it afterwards
+    sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method("useSlinger"), nil, function(retval)
         slinger_skip_active = false
         return retval
     end)
@@ -559,10 +533,8 @@ function Module.create_hooks()
     -- Pickupable slinger ammo consumption (thorngrass, burst, etc.)
     sdk.hook(sdk.find_type_definition("app.cSlingerAmmo"):get_method("useAmmo"), function(args)
         if Module.data.unlimited_slingers then
-            return sdk.PreHookResult. SKIP_ORIGINAL
+            return sdk.PreHookResult.SKIP_ORIGINAL
         end
-    end, function(retval) 
-        return retval 
     end)
 
     -- Item pouch changes (handles consumable items like dung pods, lightning pods)
@@ -578,6 +550,7 @@ function Module.create_hooks()
     -- Mantles
     Module:init_stagger("character_mantles_update", 10)
     sdk.hook(sdk.find_type_definition("app.mcActiveSkillController"):get_method("updateMain"), function(args)
+        if not (Module.data.mantles.instant_cooldown or Module.data.mantles.unlimited_duration) then return end
         local managed = sdk.to_managed_object(args[2])
         if not managed then return end
         if not managed:get_field("_Hunter"):get_IsMaster() then return end
@@ -585,7 +558,7 @@ function Module.create_hooks()
         if not Module:should_execute_staggered("character_mantles_update") then return end
 
         local mantles = managed:get_field("_ActiveSkills")
-        if not mantles or not (Module.data.mantles.instant_cooldown or Module.data.mantles.unlimited_duration) then return end
+        if not mantles then return end
 
         for i, mantle in pairs(mantles) do
             if mantle then
@@ -603,10 +576,9 @@ function Module.create_hooks()
 
     -- Canteen voucher consumption
     sdk.hook(sdk.find_type_definition("app.FacilityDining"):get_method("executeLobbyCore(app.DiningDef.LOBBY_MENU_ID)"), function(args)
+        if not Module.data.meals.no_ticket_consumption then return end
         local managed = sdk.to_managed_object(args[2])
-        if Module.data.meals.no_ticket_consumption then
-            managed:set_field("<TicketItem>k__BackingField", -1) -- Doesn't take the voucher until after the cutscene
-        end
+        managed:set_field("<TicketItem>k__BackingField", -1) -- Doesn't take the voucher until after the cutscene
     end)
 
     -- Ingredient consumption

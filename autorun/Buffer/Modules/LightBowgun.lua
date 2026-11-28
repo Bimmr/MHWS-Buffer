@@ -61,6 +61,7 @@ function Module.create_hooks()
     
     Module:init_stagger("light_bowgun_handling_update", 10)
     sdk.hook(sdk.find_type_definition("app.cHunterWp13Handling"):get_method("doUpdate"), function(args) 
+        if not Module:is_active() then return end
         local managed = sdk.to_managed_object(args[2])
         if not Module:weapon_hook_guard(managed, "app.cHunterWp13Handling") then return end
         local weapon_id = managed:get_Hunter():get_WeaponID()
@@ -154,14 +155,13 @@ function Module.create_hooks()
 
     -- On shooting a shell, check if unlimited ammo is enabled, and if no reload is enabled
     local skip_ammo_usage = false
-    sdk.hook(sdk.find_type_definition("app.cHunterWp13Handling"):get_method("shootShell"), function(args) 
+    sdk.hook(sdk.find_type_definition("app.cHunterWp13Handling"):get_method("shootShell"), function(args)
+        if not Module.data.unlimited_ammo then return end
         local managed = sdk.to_managed_object(args[2])
         if not Module:weapon_hook_guard(managed, "app.cHunterWp13Handling") then return end
-        
-        -- If unlimited ammo is enabled, set skip ammo usage
-        if Module.data.unlimited_ammo then
-            skip_ammo_usage = true
-        end
+
+        -- Unlimited ammo is enabled, so skip the ammo usage
+        skip_ammo_usage = true
 
     end, function(retval)
 
@@ -176,27 +176,25 @@ function Module.create_hooks()
         if skip_ammo_usage then
             return sdk.PreHookResult.SKIP_ORIGINAL
         end
-    end, function(retval) return retval end)
+    end)
 
     -- On updating the request recoil, check if no recoil is enabled
     sdk.hook(sdk.find_type_definition("app.cHunterWp13Handling"):get_method("updateRequestRecoil(app.mcShellPlGun, System.Int32)"), function(args)
+        if not Module.data.no_recoil then return end
         local managed = sdk.to_managed_object(args[2])
         if not Module:weapon_hook_guard(managed, "app.cHunterWp13Handling") then return end
 
-        if Module.data.no_recoil then
-            return sdk.PreHookResult.SKIP_ORIGINAL
-        end
-    end, function(retval) return retval end)
+        return sdk.PreHookResult.SKIP_ORIGINAL
+    end)
 
     local skip_shot_knockback = false
-    sdk.hook(sdk.find_type_definition("app.cHunterWpGunHandling"):get_method("getShootActType"), function(args) 
+    sdk.hook(sdk.find_type_definition("app.cHunterWpGunHandling"):get_method("getShootActType"), function(args)
+        if not Module.data.no_knockback then return end
         local managed = sdk.to_managed_object(args[2])
         if not Module:weapon_hook_guard(managed, "app.cHunterWpGunHandling") then return end
         if managed:get_Weapon():get_WpType() ~= 13 then return end
 
-        if Module.data.no_knockback then
-            skip_shot_knockback = true
-        end
+        skip_shot_knockback = true
 
     end, function(retval)
         if skip_shot_knockback then
