@@ -87,14 +87,23 @@ end
 
 -- ================== Weapon Utils ==================
 
+-- Shell params found per ShellList, keyed by "<address>_<param_type>"
+-- The ShellList is kept in the entry so it stays alive and its address can't be reused by another object
+local shell_params_cache = {}
+
 --- Get every shell mini param of a type inside a ShellList
+--- The result is cached per ShellList, since a weapon's ShellList doesn't change
 --- @param shell_list userdata The ace.user_data.ShellList to search
 --- @param param_type string The mini param type to get (e.g., "app.cShellminiParamPlGun")
 --- @return table A list of the matching mini params
 function Utils.get_shell_params(shell_list, param_type)
-    local params = {}
-    if not shell_list then return params end
+    if not shell_list then return {} end
 
+    local cache_key = tostring(shell_list:get_address()) .. "_" .. param_type
+    local cached = shell_params_cache[cache_key]
+    if cached then return cached.params end
+
+    local params = {}
     local data_list = shell_list:get_field("_DataList")
     if not data_list then return params end
 
@@ -112,6 +121,11 @@ function Utils.get_shell_params(shell_list, param_type)
                 end
             end
         end
+    end
+
+    -- Don't cache an empty result, the ShellList may not be fully loaded yet
+    if #params > 0 then
+        shell_params_cache[cache_key] = { shell_list = shell_list, params = params }
     end
     return params
 end
