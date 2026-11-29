@@ -170,6 +170,56 @@
         "unlimited_consumables": "無限消耗品",
         "unlimited_slingers": "無限彈藥"
     },
+    "skills": {
+        "title": "Skills (*)",
+        "tooltip": "This just removes the activation condition.\n   You still need the skill equipped for most.\n   Skills with a (?) work without the skill equipped. (*)",
+        "no_skill_required": "Works without the skill equipped (*)",
+        "protective_polish": "Protective Polish (*)",
+        "jin_dahaads_revolt": "Jin Dahaad's Revolt (*)",
+        "doshagumas_might": "Doshaguma's Might (*)",
+        "xu_wus_vigor": "Xu Wu's Vigor (*)",
+        "latent_power": "Latent Power (*)",
+        "guardians_pulse": "Guardian's Pulse (*)",
+        "offensive_guard": {
+            "enabled": "Offensive Guard (*)",
+            "always_perfectly_timed": "Always Perfectly Timed (*)"
+        },
+        "scale_layering": "Scale Layering (*)",
+        "buttery_leathercraft": "Buttery Leathercraft (*)",
+        "lords_fury": "Lord's Fury (*)",
+        "agitator": "Agitator (*)",
+        "counterstrike": "Counterstrike (*)",
+        "coalescence": "Coalescence (*)",
+        "uth_dans_cover": "Uth Dan's Cover (*)",
+        "maximum_might": "Maximum Might (*)",
+        "ambush": "Ambush (*)",
+        "lords_favor": "Lord's Favor (*)",
+        "adrenaline_rush": "Adrenaline Rush (*)",
+        "peak_performance": "Peak Performance (*)",
+        "azure_bolt": {
+            "enabled": "Azure Bolt (*)",
+            "no_cooldown": "No Cooldown (*)"
+        },
+        "seregios_tenacity": "Seregios Tenacity (*)",
+        "synthetic_shield": "Synthetic Shield (*)",
+        "darkside": {
+            "enabled": "Darkside (*)",
+            "no_cooldown": "No Cooldown (*)"
+        },
+        "luck": "Luck (*)",
+        "burst": {
+            "enabled": "Burst (*)",
+            "infinite_interval": "Infinite Interval (*)",
+            "infinite_timer": "Infinite Timer (*)"
+        },
+        "blackest_night_no_cooldown": "Blackest Night No Cooldown (*)",
+        "critical_draw": "Critical Draw (*)",
+        "punishing_draw": "Punishing Draw (*)",
+        "convert_element_no_cooldown": "Convert Element No Cooldown (*)",
+        "capture_master": "Capture Master (*)",
+        "carving_master": "Carving Master (*)",
+        "slicked_blade": "Slicked Blade (*)"
+    },
 
     "great_sword": {
         "title": "大劍",
