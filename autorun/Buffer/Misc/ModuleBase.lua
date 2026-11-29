@@ -69,6 +69,37 @@ function ModuleBase:should_execute_staggered(hook_name)
     return true
 end
 
+--- Check if a data table has any setting turned on (true, or a number other than -1)
+--- Keys starting with "_" are internal values (e.g. slider amounts), not settings, so they're skipped
+--- @param data_layer table The data table to check
+--- @return boolean True if any setting is turned on
+local function has_enabled_setting(data_layer)
+    for key, value in pairs(data_layer) do
+        if type(key) ~= "string" or key:sub(1, 1) ~= "_" then
+            if value == true then return true end
+            if type(value) == "number" and value ~= -1 then return true end
+            if type(value) == "table" and has_enabled_setting(value) then return true end
+        end
+    end
+    return false
+end
+
+--- Check if the module has anything to do, so hooks can return before making any game calls
+--- Also true while original values are cached, so turning a setting off still restores them
+--- The settings result is cached, call refresh_active() whenever self.data changes
+--- @return boolean True if any setting is on or any original value is waiting to be restored
+function ModuleBase:is_active()
+    if self._any_enabled == nil then
+        self._any_enabled = has_enabled_setting(self.data)
+    end
+    return self._any_enabled or next(self.old) ~= nil
+end
+
+--- Mark the cached is_active() settings result as out of date
+function ModuleBase:refresh_active()
+    self._any_enabled = nil
+end
+
 -- To be overridden in child modules
 function ModuleBase:create_hooks() end
 function ModuleBase:add_ui() end
@@ -247,76 +278,10 @@ function ModuleBase:cache_and_update_array_value(cache_key, array, field_name, n
     end
 end
 
---- Cache and update fields on every shell mini param of a type inside a ShellList
---- Caches the original field values for each matching mini param, then updates them.
---- Pass false as enabled to restore originals.
---- @param cache_key string The cache key to store the original values under
---- @param shell_list userdata The ace.user_data.ShellList to search
---- @param param_type string The mini param type to update (e.g., "app.cShellminiParamPlGun")
---- @param values table The fields and values to set, as { [field_name] = value }
---- @param enabled boolean True to cache and set the values, false to restore originals
-function ModuleBase:cache_and_update_shell_params(cache_key, shell_list, param_type, values, enabled)
-    if not shell_list then return end
-    if not enabled and not self.old[cache_key] then return end
-
-    local data_list = shell_list:get_field("_DataList")
-    if not data_list then return end
-
-    -- Cache originals once
-    local should_cache = enabled and not self.old[cache_key]
-    if should_cache then
-        self.old[cache_key] = {}
-    end
-
-    for i = 0, data_list:get_Count() - 1 do
-        local data = data_list:get_Item(i)
-        local shell_package = data and data:get_field("_ShellPackage")
-        local main_param = shell_package and shell_package:get_field("_MainParam")
-        local mini_params = main_param and main_param:get_field("_ShellMiniParams")
-
-        if mini_params then
-            for j = 0, mini_params:get_Count() - 1 do
-                local mini_param = mini_params:get_Item(j)
-
-                if mini_param and mini_param:get_type_definition():get_full_name() == param_type then
-                    local param_key = i .. "_" .. j
-
-                    if enabled then
-                        if should_cache then
-                            local original = {}
-                            for field_name, _ in pairs(values) do
-                                original[field_name] = mini_param:get_field(field_name)
-                            end
-                            self.old[cache_key][param_key] = original
-                        end
-                        -- Always update to the new values
-                        for field_name, value in pairs(values) do
-                            mini_param:set_field(field_name, value)
-                        end
-                    else
-                        -- Restore originals
-                        local original = self.old[cache_key][param_key]
-                        if original then
-                            for field_name, value in pairs(original) do
-                                mini_param:set_field(field_name, value)
-                            end
-                        end
-                    end
-                end
-            end
-        end
-    end
-
-    if should_cache then
-        self:save_cache()
-    elseif not enabled then
-        self:clear_cache(cache_key)
-    end
-end
-
 
 --- Save current configuration
 function ModuleBase:save_config()
+    self:refresh_active()
     Config.save_section({
         [self.title] = self.data
     })
@@ -325,6 +290,7 @@ end
 -- Load configuration from the config file
 function ModuleBase:load_config()
     Utils.update_table_with_existing_table(self.data, Config.get_section(self.title))
+    self:refresh_active()
 end
 
 --- Load cached values from file
