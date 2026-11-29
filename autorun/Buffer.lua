@@ -1,4 +1,4 @@
-local version = "1.1.7"
+local version = "1.1.8"
 
 local isWindowOpen, wasOpen = false, false
 
