@@ -95,6 +95,7 @@ function Module.create_hooks()
 
     Module:init_stagger("hunter_skill_update", 10)
     sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method("update"), function(args)
+        if not Module:is_active() then return end
         local managed = sdk.to_managed_object(args[2])
         if not managed:get_type_definition():is_a("app.HunterCharacter") then return end
         if not managed:get_IsMaster() then return end
