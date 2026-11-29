@@ -250,18 +250,16 @@ function Module.create_hooks()
 
 
     -- Animation related conditions need to be set as immune otherwise the animation will still play
-     sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method("update"), function(args)
+    -- This runs every frame since the HunterStatus update only runs every other
+    re.on_pre_application_entry("UpdateBehavior", function()
         local conditions_data = Module.data.blights_and_conditions.conditions
         if not (conditions_data.all or conditions_data.stun or conditions_data.paralyze or conditions_data.sticky or conditions_data.frozen) then return end
 
-        local managed = sdk.to_managed_object(args[2])
-        if not managed:get_type_definition():is_a("app.HunterCharacter") then return end
-        if not managed:get_IsMaster() then return end
+        local character = Utils.get_master_character()
+        if not character then return end
 
-        -- This is in the HunterCharacter update so it runs every tick since the HunterStatus update only runs every other
-        Module.check_conditions_with_animations(managed:get_HunterStatus():get_BadConditions())
-
-     end)
+        Module.check_conditions_with_animations(character:get_HunterStatus():get_BadConditions())
+    end)
 
     Module:init_stagger("character_status_update", 5)
     sdk.hook(sdk.find_type_definition("app.cHunterStatus"):get_method("update"), function(args)
@@ -482,13 +480,12 @@ function Module.create_hooks()
 
 
     -- Invincibility
-    sdk.hook(sdk.find_type_definition("app.HunterCharacter"):get_method("update"), function(args)
+    re.on_pre_application_entry("UpdateBehavior", function()
         if not Module.data.invincible then return end
-        local managed = sdk.to_managed_object(args[2])
-        if not managed:get_type_definition():is_a("app.HunterCharacter") then return end
-        if not managed:get_IsMaster() then return end
+        local character = Utils.get_master_character()
+        if not character then return end
 
-        managed:makeInvincible()
+        character:makeInvincible()
     end)
 
 
