@@ -84,7 +84,7 @@ local Module = ModuleBase:new("skills",
             -- Removes the Convert Element cooldown (still triggers normally)
         capture_master = false, --  Untested
             -- Increases capture rewards
-        carving_master = false, --  Untested
+        carving_master = false, -- Doesn't require skill
             -- Increases carving rewards
         slicked_blade = false, --  Requires skill (Weapon only), but forces it at all times
             -- Activates the bubble state from the Mizutsune skill
@@ -428,6 +428,7 @@ local NO_SKILL_REQUIRED = {
     protective_polish = true,
     synthetic_shield = true,
     luck = true,
+    carving_master = true,
 }
 
 -- Single toggle skills, shown in a two column grid
