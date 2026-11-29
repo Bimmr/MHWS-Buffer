@@ -52,6 +52,7 @@ function Module.create_hooks()
     -- Weapon modifications
     Module:init_stagger("insect_glaive_handling_update", 10)
     sdk.hook(sdk.find_type_definition("app.cHunterWp10Handling"):get_method("doUpdate"), function(args) 
+        if not Module:is_active() then return end
         local managed = sdk.to_managed_object(args[2])
         if not Module:weapon_hook_guard(managed, "app.cHunterWp10Handling") then return end
 

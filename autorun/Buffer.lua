@@ -1,4 +1,4 @@
-local version = "1.1.3"
+local version = "1.1.8"
 
 local isWindowOpen, wasOpen = false, false
 
@@ -18,6 +18,7 @@ local Bindings = require("Buffer.Misc.BindingsHelper")
 -- -- Misc Modules
 local _, character = pcall(require, "Buffer.Modules.Character")
 local _, miscellaneous = pcall(require, "Buffer.Modules.Miscellaneous")
+local _, skills = pcall(require, "Buffer.Modules.Skills")
 
 -- Weapon Modules
 local _, greatSword = pcall(require, "Buffer.Modules.GreatSword")
@@ -40,6 +41,7 @@ local modules = {}
 -- Add the modules that loaded successfully
 if type(character) == "table" then table.insert(modules, character) end
 if type(miscellaneous) == "table" then table.insert(modules, miscellaneous) end
+if type(skills) == "table" then table.insert(modules, skills) end
 
 if type(greatSword) == "table" then table.insert(modules, greatSword) end
 -- if type(swordAndShield) == "table" then table.insert(modules, swordAndShield) end
@@ -191,7 +193,7 @@ re.on_draw_ui(function()
                     imgui.spacing()
                     Language.font.temp_size = Language.font.temp_size or Language.font.size
                     local changed = false
-                    changed, Language.font.temp_size = imgui.slider_int(Language.get(languagePrefix .. "font_size") .. " ", Language.font.temp_size, 8, 24)
+                    changed, Language.font.temp_size = imgui.slider_int(Language.get(languagePrefix .. "font_size") .. " ", Language.font.temp_size, 8, 48)
                     imgui.same_line()
                     if imgui.button(Language.get(languagePrefix .. "font_size_apply")) then
                         Language.change(Language.current, Language.font.temp_size)

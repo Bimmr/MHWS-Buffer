@@ -1,4 +1,4 @@
--- Bindings version 0.0.4
+-- Bindings version 0.0.5
 
 local controller_bindings = {}
 local keyboard_bindings = {}
@@ -88,7 +88,8 @@ function listener:create(id, options)
     
     self.inputs = {}
     self.complete = function() end
-    
+    self.cancel = function() end
+
     self.timeout_timer = nil
     self.timeout_start_time = 0
     self.timeout = function() end
@@ -165,6 +166,12 @@ function listener:on_timeout(callback)
     self.timeout = callback
 end
 
+--- Call back when listening is cancelled with Escape
+--- @param callback The function to call when the listener is cancelled
+function listener:on_cancel(callback)
+    self.cancel = callback
+end
+
 --- Get the inputs
 --- @return The inputs the listener has received
 function listener:get_inputs()
@@ -185,6 +192,13 @@ function listener:update()
         return
     end
 
+    -- Check if the timeout time has passed
+    if self.timeout_timer and self.timeout_start_time + self.timeout_timer < os.clock() then
+        self.listening = false
+        self.timeout()
+        return
+    end
+
     -- Cache the current input for the delay - allows for easier setting/reading of binds
     local current = self.cached_current
     if self.cached_current_time + self.cached_current_timer < os.clock() then
@@ -198,19 +212,29 @@ function listener:update()
     end
 
     local now = os.clock()
-    
+
     -- Build a lookup table of currently pressed keys for quick access
     -- Note: current is an array of codes (numbers), not objects
     local current_pressed = {}
     for _, code in ipairs(current) do
         current_pressed[code] = true
     end
-    
+
+    -- Escape cancels listening without changing the binding
+    if current_pressed[Bindings.CANCEL_KEY] and Bindings.get_current_device() == DEVICE_TYPES.KEYBOARD then
+        self.listening = false
+        self.inputs = {}
+        self.pending_releases = {}
+        self.cancel()
+        return
+    end
+
     -- Process currently pressed keys
     if #current > 0 then
         -- Set device type
-        if Bindings.get_current_device() ~= DEVICE_TYPES.NONE then
-            self.device = Bindings.get_current_device()
+        local device = Bindings.get_current_device()
+        if device ~= DEVICE_TYPES.NONE then
+            self.device = device
         end
         
         -- Add any new keys to inputs and remove from pending releases
@@ -270,12 +294,6 @@ function listener:update()
             self.pending_releases[code] = nil
         end
     end
-
-    -- Check if the timeout time has passed
-    if self.timeout_timer and self.timeout_start_time + self.timeout_timer < os.clock() then
-        self.listening = false
-        self.timeout()
-    end
 end
 
 --- Get the time left in the timeout
@@ -301,15 +319,30 @@ end
 Bindings.listeners = listeners
 Bindings.listener = listener
 
+--- Check if any listener is currently recording input
+--- @return true/false if a listener is listening
+local function is_any_listener_active()
+    for _, l in pairs(listeners) do
+        if l.listening then
+            return true
+        end
+    end
+    return false
+end
+
 
 
 -- ======= Keyboard Manager ==========
 local keyboard_enum = generate_enum("via.hid.KeyboardKey")
+
+-- Key that cancels a listener while it's recording
+Bindings.CANCEL_KEY = keyboard_enum.Escape
 local native_keyboard = sdk.get_native_singleton("via.hid.Keyboard")
 local type_keyboard = sdk.find_type_definition("via.hid.Keyboard")
 
 keyboard_bindings.current = {}
 keyboard_bindings.current_last_check = nil
+keyboard_bindings.any_down = false
 keyboard_bindings.previous = {}
 
 keyboard_bindings.bindings = {}
@@ -317,7 +350,29 @@ keyboard_bindings.bindings = {}
 --- Check if the keyboard is currently in use
 --- @return true/false if the keyboard is currently in use
 function keyboard_bindings.is_currently_in_use()
-    return #keyboard_bindings.get_current() > 0
+    keyboard_bindings.get_current()
+    return keyboard_bindings.any_down
+end
+
+--- Get the keys that need to be polled
+--- Only the keys used in bindings are checked, unless a listener is recording (then every key is checked)
+--- @return An array of key codes, or nil to check every key
+local function get_keyboard_keys_to_poll()
+    if is_any_listener_active() then
+        return nil
+    end
+    local keys, seen = {}, {}
+    for _, binding in ipairs(keyboard_bindings.bindings) do
+        if type(binding.input) == "table" then
+            for _, code in pairs(binding.input) do
+                if not seen[code] then
+                    seen[code] = true
+                    keys[#keys + 1] = code
+                end
+            end
+        end
+    end
+    return keys
 end
 
 --- Get the previous keys
@@ -331,29 +386,40 @@ end
 --- @return An array of the current keys
 function keyboard_bindings.get_current()
 
-    local keyboard = sdk.call_native_func(native_keyboard, type_keyboard, "get_Device")
-
     -- Cache the keys for the delay - allows for easier setting/reading of binds
+    local now = os.clock()
     if keyboard_bindings.current ~= nil and keyboard_bindings.current_last_check ~= nil and
-        keyboard_bindings.current_last_check + Bindings.delay > os.clock() then
+        keyboard_bindings.current_last_check + Bindings.delay > now then
         return keyboard_bindings.current
     end
+    keyboard_bindings.current_last_check = now
 
-    if not keyboard:get_AnyKeyDown() then
+    local keyboard = sdk.call_native_func(native_keyboard, type_keyboard, "get_Device")
+
+    if not keyboard or not keyboard:get_AnyKeyDown() then
+        keyboard_bindings.any_down = false
         keyboard_bindings.current = {}
-        keyboard_bindings.current_last_check = os.clock()
-        return {}
+        return keyboard_bindings.current
     end
+    keyboard_bindings.any_down = true
 
     local current = {}
-    for key_name, key_code in pairs(keyboard_enum) do
-        if keyboard:isDown(key_code) then
-            table.insert(current, key_code)
+    local keys = get_keyboard_keys_to_poll()
+    if keys then
+        for _, key_code in ipairs(keys) do
+            if keyboard:isDown(key_code) then
+                current[#current + 1] = key_code
+            end
+        end
+    else
+        for _, key_code in pairs(keyboard_enum) do
+            if keyboard:isDown(key_code) then
+                current[#current + 1] = key_code
+            end
         end
     end
 
     keyboard_bindings.current = current
-    keyboard_bindings.current_last_check = os.clock()
     return current
 end
 
@@ -368,19 +434,25 @@ function keyboard_bindings.is_triggered(data)
     local current = keyboard_bindings.get_current()
     local previous = keyboard_bindings.get_previous()
 
+    -- Create lookup tables for O(1) access
+    local current_set = {}
+    local previous_set = {}
+    for _, code in pairs(current) do
+        current_set[code] = true
+    end
+    for _, code in pairs(previous) do
+        previous_set[code] = true
+    end
+
     -- Check if in current all keys are pressed, and in previous either none or all but one
     local matches = 0
     local previous_matches = 0
     for _, code in pairs(data) do
-        for _, current_code in pairs(current) do
-            if current_code == code then
-                matches = matches + 1
-            end
+        if current_set[code] then
+            matches = matches + 1
         end
-        for _, previous_code in pairs(previous) do
-            if previous_code == code then
-                previous_matches = previous_matches + 1
-            end
+        if previous_set[code] then
+            previous_matches = previous_matches + 1
         end
     end
 
@@ -473,7 +545,17 @@ controller_bindings.previous = {}
 controller_bindings.bindings = {}
 
 -- Buttons to ignore, can't remove from enum as the code would be wrong then
-local ignore_buttons = {"Cancel", "Decide"}
+local ignore_buttons = {
+    Cancel = true,
+    Decide = true
+}
+
+-- controller_enum sorted by code (largest first), rebuilt when controller_enum changes
+local sorted_controller_enum = nil
+
+-- How long to wait before checking the controller type again when none was found
+local CONTROLLER_TYPE_RETRY_DELAY = 1.0
+local controller_type_last_check = nil
 
 -- Button names to replace [DefaultName] = {"Playstation", "Xbox"}
 local to_replace_buttons = {
@@ -493,42 +575,38 @@ local to_replace_buttons = {
 }
 
 --- Get the controller type
---- Caches the controller type for a short time to avoid constant calls to the native function
+--- Only checks the game again after CONTROLLER_TYPE_RETRY_DELAY, so a missing or unknown controller isn't looked up every call
 --- @return The controller type
 local function get_controller_type()
-    if controller_type ~= 0 and controller_bindings.current_last_check ~= nil and
-        controller_bindings.current_last_check + Bindings.delay > os.clock() then
+    local now = os.clock()
+    if controller_type_last_check ~= nil and controller_type_last_check + CONTROLLER_TYPE_RETRY_DELAY > now then
         return controller_type
     end
+    controller_type_last_check = now
 
     local manager = sdk.get_managed_singleton("ace.PadManager")
     if not manager then
-        return 0
+        return CONTROLLER_TYPES.NONE
     end
     local controller = manager:get_MainPad()
     if not controller then
-        return 0
+        return CONTROLLER_TYPES.NONE
     end
     local type_id = controller:get_DeviceKindDetails()
-    local type = {}
+    local type_name = nil
     for name, id in pairs(controller_types) do
         if id == type_id then
-            type = {
-                name = name,
-                id = type_id
-            }
+            type_name = name
             break
         end
     end
 
-    if string.find(type.name, "Dual") then
-        controller_type = CONTROLLER_TYPES.PLAYSTATION
-    elseif string.find(type.name, "Xbox") then
-        controller_type = CONTROLLER_TYPES.XBOX
-    else
-        controller_type = CONTROLLER_TYPES.NONE
+    if type_name and string.find(type_name, "Dual") then
+        return CONTROLLER_TYPES.PLAYSTATION
+    elseif type_name and string.find(type_name, "Xbox") then
+        return CONTROLLER_TYPES.XBOX
     end
-    return controller_type
+    return CONTROLLER_TYPES.NONE
 end
 
 --- Check if the controller is currently in use
@@ -543,64 +621,67 @@ function controller_bindings.get_previous()
     return controller_bindings.previous
 end
 
---- Get an array of the buttons
---- @return An array of the buttons in {name, code} format
+--- Get controller_enum as an array sorted by code, largest first
+--- Buttons with the same code put non-ignored names first, so an ignored alias never hides a real button
+--- @return An array of {name, code}
+local function get_sorted_controller_enum()
+    if sorted_controller_enum then
+        return sorted_controller_enum
+    end
+    local sorted = {}
+    for btn_name, btn_code in pairs(controller_enum) do
+        if btn_code > 0 then
+            sorted[#sorted + 1] = {
+                name = btn_name,
+                code = btn_code
+            }
+        end
+    end
+    table.sort(sorted, function(a, b)
+        if a.code ~= b.code then
+            return a.code > b.code
+        end
+        local a_ignored, b_ignored = ignore_buttons[a.name] == true, ignore_buttons[b.name] == true
+        if a_ignored ~= b_ignored then
+            return b_ignored
+        end
+        return a.name < b.name
+    end)
+    sorted_controller_enum = sorted
+    return sorted
+end
+
+--- Split a pressed button bitmask into the button codes it contains
+--- @param code The button bitmask from the controller
+--- @return An array of button codes
 local function transform_code_into_codes(code)
     local init_code = code
+    local sorted = get_sorted_controller_enum()
 
-    -- If the code is a single btn
-    local btns = {}
+    local codes = {}
     while code > 0 do
-        local largest = {
-            code = 0
-        }
-
-        for btn_name, btn_code in pairs(controller_enum) do
-            if btn_code <= code and btn_code > largest.code then
-                largest = {
-                    name = btn_name,
-                    code = btn_code
-                }
+        -- Find the largest button code that fits in what's left
+        local largest = nil
+        for i = 1, #sorted do
+            if sorted[i].code <= code then
+                largest = sorted[i]
+                break
             end
         end
 
-        -- If we couldn't find a bigger code, then we must have all the possible ones
-        if largest.code == 0 then
+        -- If we couldn't find a code that fits, then we must have all the possible ones
+        if not largest then
             break
         end
 
-        -- Remove the largest and add it to the list of btns as long as it's not in the ignore list
+        -- Remove the largest and add it to the list as long as it's not in the ignore list
         code = code - largest.code
-        local ignore = false
-        for _, ignore_name in pairs(ignore_buttons) do
-            if largest.name == ignore_name then
-                ignore = true
-            end
-        end
-        if not ignore then
-            table.insert(btns, largest)
+        if not ignore_buttons[largest.name] then
+            codes[#codes + 1] = largest.code
         end
     end
-    if #btns > 0 then
-        return btns
-    elseif code ~= 0 and code ~= -1 then
-        table.insert(btns, {
-            name = "Unknown",
-            code = init_code
-        })
-        return btns
-    else
-        return btns
-    end
-end
-
---- Get a list of button codes from the buttons
---- @param btns The array of buttons to get the codes in {name, code} format
---- @return An array of the codes in {code} format
-local function get_codes(btns)
-    local codes = {}
-    for _, btn in pairs(btns) do
-        table.insert(codes, btn.code)
+    if #codes == 0 and code ~= 0 and code ~= -1 then
+        codes[1] = init_code
     end
     return codes
 end
@@ -623,6 +704,7 @@ local function update_controller_type()
                 controller_enum[key] = nil
             end
         end
+        sorted_controller_enum = nil
     end
 end
 
@@ -636,11 +718,17 @@ function controller_bindings.get_current()
         update_controller_type()
     end
 
-    local controller = sdk.call_native_func(native_controller, type_controller, "get_MergedDevice")
-
     -- Cache the buttons for the delay - allows for easier setting/reading of binds
+    local now = os.clock()
     if controller_bindings.current ~= nil and controller_bindings.current_last_check ~= nil and
-        controller_bindings.current_last_check + Bindings.delay > os.clock() then
+        controller_bindings.current_last_check + Bindings.delay > now then
+        return controller_bindings.current
+    end
+    controller_bindings.current_last_check = now
+
+    local controller = sdk.call_native_func(native_controller, type_controller, "get_MergedDevice")
+    if not controller then
+        controller_bindings.current = {}
         return controller_bindings.current
     end
 
@@ -651,10 +739,8 @@ function controller_bindings.get_current()
     end
 
     local current = transform_code_into_codes(current_code)
-    current = get_codes(current)
 
     controller_bindings.current = current
-    controller_bindings.current_last_check = os.clock()
     return current
 end
 
@@ -1006,7 +1092,17 @@ end
 --- Update the bindings and run the callback if the input is triggered
 --- Run this function in re.on_frame
 function Bindings.update()
-    if Bindings.is_keyboard() then
+    local listening = is_any_listener_active()
+    local has_keyboard_bindings = #keyboard_bindings.bindings > 0
+    local has_controller_bindings = #controller_bindings.bindings > 0
+
+    -- Nothing to check, skip polling the devices
+    if not listening and not has_keyboard_bindings and not has_controller_bindings then
+        return
+    end
+
+    -- Don't run existing bindings while a new one is being recorded
+    if not listening and has_keyboard_bindings and Bindings.is_keyboard() then
         for _, data in pairs(keyboard_bindings.bindings) do
             if keyboard_bindings.is_triggered(data.input) then
                 data.callback()
@@ -1014,7 +1110,7 @@ function Bindings.update()
         end
     end
 
-    if Bindings.is_controller() then
+    if not listening and has_controller_bindings and Bindings.is_controller() then
         for _, data in pairs(controller_bindings.bindings) do
             if controller_bindings.is_triggered(data.input) then
                 data.callback()
@@ -1022,13 +1118,19 @@ function Bindings.update()
         end
     end
 
-    for _, listener in pairs(Bindings.listeners) do
-        listener:update()
+    if listening then
+        for _, listener in pairs(Bindings.listeners) do
+            listener:update()
+        end
     end
 
     -- Update previous data
-    controller_bindings.previous = controller_bindings.get_current()
-    keyboard_bindings.previous = keyboard_bindings.get_current()
+    if has_controller_bindings or listening then
+        controller_bindings.previous = controller_bindings.get_current()
+    end
+    if has_keyboard_bindings or listening then
+        keyboard_bindings.previous = keyboard_bindings.get_current()
+    end
 end
 
 return Bindings

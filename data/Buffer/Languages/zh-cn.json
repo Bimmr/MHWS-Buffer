@@ -1,5 +1,5 @@
 {
-    "_TRANSLATOR": "Jeffrey13131",
+    "_TRANSLATOR": "Jeffrey13131,Adolink",
     "_LANGUAGE_NAME": "简体中文 (CN)",
     
     "window": {
@@ -95,10 +95,10 @@
                 "sleep": "睡眠",
                 "paralyze": "麻痹",
                 "blast": "爆破",
-                "stun": "眩晕",
-                "defense_down": "防御下降",
+                "stun": "昏厥",
+                "defense_down": "防御力下降",
                 "bleed": "裂伤",
-                "stench": "臭气",
+                "stench": "恶臭",
                 "sticky": "黏着",
                 "frenzy": "狂龙症",
                 "frozen": "冻结",
@@ -159,9 +159,9 @@
             }
         },
         "meals": {
-            "title": "Meals(*)",
-            "no_ticket_consumption": "No ticket consumption(*)",
-            "no_ingredient_consumption": "No ingredient consumption(*)",
+            "title": "餐点",
+            "no_ticket_consumption": "不消耗餐卷",
+            "no_ingredient_consumption": "不消耗食材",
             "unlimited_timer": "无限餐点计时"
         },
         "invincible": "无敌",
@@ -169,6 +169,56 @@
         "unlimited_sharpness": "无限锋利度",
         "unlimited_consumables": "无限消耗品",
         "unlimited_slingers": "无限投射器弹药"
+    },
+    "skills": {
+        "title": "Skills (*)",
+        "tooltip": "This just removes the activation condition.\n   You still need the skill equipped for most.\n   Skills with a (?) work without the skill equipped. (*)",
+        "no_skill_required": "Works without the skill equipped (*)",
+        "protective_polish": "Protective Polish (*)",
+        "jin_dahaads_revolt": "Jin Dahaad's Revolt (*)",
+        "doshagumas_might": "Doshaguma's Might (*)",
+        "xu_wus_vigor": "Xu Wu's Vigor (*)",
+        "latent_power": "Latent Power (*)",
+        "guardians_pulse": "Guardian's Pulse (*)",
+        "offensive_guard": {
+            "enabled": "Offensive Guard (*)",
+            "always_perfectly_timed": "Always Perfectly Timed (*)"
+        },
+        "scale_layering": "Scale Layering (*)",
+        "buttery_leathercraft": "Buttery Leathercraft (*)",
+        "lords_fury": "Lord's Fury (*)",
+        "agitator": "Agitator (*)",
+        "counterstrike": "Counterstrike (*)",
+        "coalescence": "Coalescence (*)",
+        "uth_dans_cover": "Uth Dan's Cover (*)",
+        "maximum_might": "Maximum Might (*)",
+        "ambush": "Ambush (*)",
+        "lords_favor": "Lord's Favor (*)",
+        "adrenaline_rush": "Adrenaline Rush (*)",
+        "peak_performance": "Peak Performance (*)",
+        "azure_bolt": {
+            "enabled": "Azure Bolt (*)",
+            "no_cooldown": "No Cooldown (*)"
+        },
+        "seregios_tenacity": "Seregios Tenacity (*)",
+        "synthetic_shield": "Synthetic Shield (*)",
+        "darkside": {
+            "enabled": "Darkside (*)",
+            "no_cooldown": "No Cooldown (*)"
+        },
+        "luck": "Luck (*)",
+        "burst": {
+            "enabled": "Burst (*)",
+            "infinite_interval": "Infinite Interval (*)",
+            "infinite_timer": "Infinite Timer (*)"
+        },
+        "blackest_night_no_cooldown": "Blackest Night No Cooldown (*)",
+        "critical_draw": "Critical Draw (*)",
+        "punishing_draw": "Punishing Draw (*)",
+        "convert_element_no_cooldown": "Convert Element No Cooldown (*)",
+        "capture_master": "Capture Master (*)",
+        "carving_master": "Carving Master (*)",
+        "slicked_blade": "Slicked Blade (*)"
     },
 
     "great_sword": {
@@ -189,7 +239,6 @@
     "long_sword": {
         "title": "太刀",
         "aura_level": "气刃等级",
-        "aura_level_tooltip": "若从0级设置为1级，需填满气刃槽激活",
         "max_aura_gauge": "最大气刃槽",
         "max_spirit_gauge": "最大练气槽"
     },
@@ -247,12 +296,14 @@
         "unlimited_bottles": "强化瓶无限使用",
         "tetrad_shot_active": "强四射击辅助激活",
         "unlimited_bladescale": "无限刃鳞瓶",
-        "max_trick_arrow_gauge": "巧工箭槽全满"
+        "max_trick_arrow_gauge": "巧工箭槽全满",
+        "always_critical_distance": "Always critical distance (*)",
+        "unlimited_tracer_duration": "Unlimited tracer duration (*)"
     },
     "light_bowgun": {
         "title": "轻弩炮",
         "max_special_ammo": "无限特殊弹药",
-        "max_rapid_shot": "速射最大连发数",
+        "max_rapid_shot": "无限速射",
         "max_eagle_shot": "无限集中特效弹",
         "instant_eagle_shot_charge": "集中特效弹无需蓄力",
         "unlimited_ammo": "无限弹药",
@@ -260,10 +311,12 @@
         "no_reload": "无需装填",
         "tetrad_shot_active": "强四射击辅助激活",
         "no_recoil": "无后座力",
-        "no_knockback": "无后退",
+        "no_knockback": "无后仰",
         "all_rapid_fire": "全弹种速射",
         "shell_level": "弹药等级",
-        "full_auto": "Full auto (*)"
+        "full_auto": "全自动",
+        "always_critical_distance": "Always critical distance (*)",
+        "all_ammo_types": "All ammo types (*)"
     },
     "heavy_bowgun": {
         "title": "重弩炮",
@@ -276,9 +329,11 @@
         "no_reload": "无需装填",
         "tetrad_shot_active": "强四射击辅助激活",
         "no_recoil": "无后座力",
-        "no_knockback": "无后退",
+        "no_knockback": "无后仰",
         "shell_level": "弹药等级",
-        "full_auto": "Full auto (*)"
+        "full_auto": "全自动",
+        "always_critical_distance": "Always critical distance (*)",
+        "all_ammo_types": "All ammo types (*)"
     },
 
     "charge_blade": {

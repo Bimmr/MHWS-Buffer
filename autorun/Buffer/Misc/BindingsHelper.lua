@@ -43,6 +43,7 @@ function helper.set_module_value(path, value)
 
     -- Set the value directly
     target[path_parts[#path_parts]] = value
+    target_module:refresh_active()
     return true
 end
 
@@ -151,6 +152,7 @@ function helper.add(device, input, path, value)
             -- Special case to disable all settings
             for _, mod in pairs(modules) do
                 helper.disable_all(mod.data)
+                mod:refresh_active()
             end
             Utils.send_message(Language.get("window.title") .. " " .. Language.get("window.bindings.disabled"))
             return

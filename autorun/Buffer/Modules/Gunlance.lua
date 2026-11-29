@@ -33,6 +33,7 @@ function Module.create_hooks()
     
     Module:init_stagger("gunlance_handling_update", 10)
     sdk.hook(sdk.find_type_definition("app.cHunterWp07Handling"):get_method("doUpdate"), function(args) 
+        if not Module:is_active() then return end
         local managed = sdk.to_managed_object(args[2])
         if not Module:weapon_hook_guard(managed, "app.cHunterWp07Handling") then return end
 
