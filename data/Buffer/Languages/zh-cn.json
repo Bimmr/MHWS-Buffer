@@ -168,7 +168,8 @@
         "invincible_tooltip": "免疫所有伤害、击退、硬直和异常状态。",
         "unlimited_sharpness": "无限锋利度",
         "unlimited_consumables": "无限消耗品",
-        "unlimited_slingers": "无限投射器弹药"
+        "unlimited_slingers": "无限投射器弹药",
+        "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers (*)"
     },
     "skills": {
         "title": "Skills (*)",
