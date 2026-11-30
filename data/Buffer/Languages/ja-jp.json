@@ -1,7 +1,6 @@
 {
     "_TRANSLATOR": "syarukasu, Ruri73, 9c5s",
     "_LANGUAGE_NAME": "日本語 (JP)",
-
     "window": {
         "toggle_button": "バフGUIの切り替え",
         "title": "修飾子 & 設定",
@@ -140,17 +139,17 @@
                 "dragon_enable": "龍属性耐性"
             },
             "element": {
-            "title": "属性",
-            "none": "なし",
-            "fire": "火",
-            "water": "水",
-            "ice": "氷",
-            "thunder": "雷",
-            "dragon": "龍",
-            "poison": "毒",
-            "paralyze": "麻痺",
-            "sleep": "睡眠",
-            "blast": "爆破"
+                "title": "属性",
+                "none": "なし",
+                "fire": "火",
+                "water": "水",
+                "ice": "氷",
+                "thunder": "雷",
+                "dragon": "龍",
+                "poison": "毒",
+                "paralyze": "麻痺",
+                "sleep": "睡眠",
+                "blast": "爆破"
             }
         },
         "mantles": {
@@ -169,57 +168,57 @@
         "unlimited_sharpness": "斬れ味無限",
         "unlimited_consumables": "消費アイテム無限",
         "unlimited_slingers": "スリンガー弾無限",
-        "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers (*)"
+        "unlimited_lucky_vouchers": "激運チケット無限"
     },
     "skills": {
-        "title": "Skills (*)",
-        "tooltip": "This just removes the activation condition.\n   You still need the skill equipped for most.\n   Skills with a (?) work without the skill equipped. (*)",
-        "no_skill_required": "Works without the skill equipped (*)",
-        "protective_polish": "Protective Polish (*)",
-        "jin_dahaads_revolt": "Jin Dahaad's Revolt (*)",
-        "doshagumas_might": "Doshaguma's Might (*)",
-        "xu_wus_vigor": "Xu Wu's Vigor (*)",
-        "latent_power": "Latent Power (*)",
-        "guardians_pulse": "Guardian's Pulse (*)",
+        "title": "スキル",
+        "tooltip": "発動条件のみを解除します。\n   ほとんどのスキルは装備している必要があります。\n   (?)が付いているスキルは未装備でも機能します。",
+        "no_skill_required": "スキル未装備でも有効化",
+        "protective_polish": "剛刃研磨",
+        "jin_dahaads_revolt": "凍峰竜の反逆",
+        "doshagumas_might": "闢獣の力",
+        "xu_wus_vigor": "暗器蛸の力",
+        "latent_power": "力の解放",
+        "guardians_pulse": "護竜の脈動",
         "offensive_guard": {
-            "enabled": "Offensive Guard (*)",
-            "always_perfectly_timed": "Always Perfectly Timed (*)"
+            "enabled": "攻めの守勢",
+            "always_perfectly_timed": "常にジャストガード判定"
         },
-        "scale_layering": "Scale Layering (*)",
-        "buttery_leathercraft": "Buttery Leathercraft (*)",
-        "lords_fury": "Lord's Fury (*)",
-        "agitator": "Agitator (*)",
-        "counterstrike": "Counterstrike (*)",
-        "coalescence": "Coalescence (*)",
-        "uth_dans_cover": "Uth Dan's Cover (*)",
-        "maximum_might": "Maximum Might (*)",
-        "ambush": "Ambush (*)",
-        "lords_favor": "Lord's Favor (*)",
-        "adrenaline_rush": "Adrenaline Rush (*)",
-        "peak_performance": "Peak Performance (*)",
+        "scale_layering": "鱗張りの技法",
+        "buttery_leathercraft": "革細工の柔性",
+        "lords_fury": "ヌシの憤激",
+        "agitator": "挑戦者",
+        "counterstrike": "逆襲",
+        "coalescence": "災禍転福",
+        "uth_dans_cover": "波衣竜の守護",
+        "maximum_might": "渾身",
+        "ambush": "急襲",
+        "lords_favor": "ヌシの誇り",
+        "adrenaline_rush": "巧撃",
+        "peak_performance": "フルチャージ",
         "azure_bolt": {
-            "enabled": "Azure Bolt (*)",
-            "no_cooldown": "No Cooldown (*)"
+            "enabled": "蒼雷一閃",
+            "no_cooldown": "クールダウンなし"
         },
-        "seregios_tenacity": "Seregios Tenacity (*)",
-        "synthetic_shield": "Synthetic Shield (*)",
+        "seregios_tenacity": "千刃竜の闘志",
+        "synthetic_shield": "人造竜の守護",
         "darkside": {
-            "enabled": "Darkside (*)",
-            "no_cooldown": "No Cooldown (*)"
+            "enabled": "暗黒騎士の証",
+            "no_cooldown": "クールダウンなし"
         },
-        "luck": "Luck (*)",
+        "luck": "幸運",
         "burst": {
-            "enabled": "Burst (*)",
-            "infinite_interval": "Infinite Interval (*)",
-            "infinite_timer": "Infinite Timer (*)"
+            "enabled": "連撃",
+            "infinite_interval": "猶予時間無限",
+            "infinite_timer": "効果時間無限"
         },
-        "blackest_night_no_cooldown": "Blackest Night No Cooldown (*)",
-        "critical_draw": "Critical Draw (*)",
-        "punishing_draw": "Punishing Draw (*)",
-        "convert_element_no_cooldown": "Convert Element No Cooldown (*)",
-        "capture_master": "Capture Master (*)",
-        "carving_master": "Carving Master (*)",
-        "slicked_blade": "Slicked Blade (*)"
+        "blackest_night_no_cooldown": "ブラックナイト クールダウンなし",
+        "critical_draw": "抜刀術【技】",
+        "punishing_draw": "抜刀術【力】",
+        "convert_element_no_cooldown": "属性変換 クールダウンなし",
+        "capture_master": "捕獲名人",
+        "carving_master": "剥ぎ取り名人",
+        "slicked_blade": "濡れ刃紋"
     },
     "great_sword": {
         "title": "大剣",
@@ -294,8 +293,8 @@
         "tetrad_shot_active": "四連射サポート有効",
         "unlimited_bladescale": "無限刃鱗増装",
         "max_trick_arrow_gauge": "トリックアローゲージ最大",
-        "always_critical_distance": "Always critical distance (*)",
-        "unlimited_tracer_duration": "Unlimited tracer duration (*)"
+        "always_critical_distance": "常にクリティカル距離",
+        "unlimited_tracer_duration": "導ノ矢の持続時間無制限"
     },
     "light_bowgun": {
         "title": "ライトボウガン",
@@ -312,8 +311,8 @@
         "all_rapid_fire": "全弾速射",
         "shell_level": "砲撃レベル",
         "full_auto": "フルオート",
-        "always_critical_distance": "Always critical distance (*)",
-        "all_ammo_types": "All ammo types (*)"
+        "always_critical_distance": "常にクリティカル距離",
+        "all_ammo_types": "全弾種使用可能"
     },
     "heavy_bowgun": {
         "title": "ヘビィボウガン",
@@ -329,8 +328,8 @@
         "no_knockback": "のけぞり無効",
         "shell_level": "砲撃レベル",
         "full_auto": "フルオート",
-        "always_critical_distance": "Always critical distance (*)",
-        "all_ammo_types": "All ammo types (*)"
+        "always_critical_distance": "常にクリティカル距離",
+        "all_ammo_types": "全弾種使用可能"
     },
     "charge_blade": {
         "title": "チャージアックス",
@@ -347,5 +346,3 @@
         "powered_axe": "斧モード強化"
     }
 }
-
-
