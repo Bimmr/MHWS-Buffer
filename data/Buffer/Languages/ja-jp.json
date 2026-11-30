@@ -1,348 +1,347 @@
 {
-  "_TRANSLATOR": "syarukasu, Ruri73, 9c5s",
-  "_LANGUAGE_NAME": "日本語 (JP)",
-
-  "window": {
-    "toggle_button": "バフGUIの切り替え",
-    "title": "修飾子 & 設定",
-    "settings": "設定",
-    "language": "言語",
-    "font_size": "フォントサイズ",
-    "font_size_apply": "適用",
-    "about": "情報",
-    "author": "作者",
-    "translator": "翻訳者",
-    "version": "バージョン",
-    "options": "オプション",
-    "disable_all": "すべて無効化",
-    "enabled_buffs": "有効なバフ",
-    "nothing_enabled": "有効なものはありません",
-    "character_bonus_stats": "キャラクターステータスにボーナスモードを使用する",
-    "character_bonus_stats_tooltip": "ボーナスモードでは、設定した値はステータスを直接設定するのではなく、基本ステータスに加算されるボーナス値として扱われます。",
-    "disable": "無効化",
-    "bindings": {
-      "title": "キー設定",
-      "keyboard": "キーボード",
-      "gamepad": "コントローラー",
-      "remove": "削除",
-      "add_keyboard": "新しいキーボードのバインドを追加",
-      "add_gamepad": "新しいコントローラーのバインドを追加",
-      "choose_modification": "変更を選択",
-      "on_value": "有効値",
-      "to_listen": "入力を待機",
-      "listening": "入力を待機中",
-      "save": "保存",
-      "cancel": "キャンセル",
-      "enabled": "が有効になりました。",
-      "disabled": "が無効になりました。",
-      "set_to": "が %d に設定されました。"
+    "_TRANSLATOR": "syarukasu, Ruri73, 9c5s",
+    "_LANGUAGE_NAME": "日本語 (JP)",
+    "window": {
+        "toggle_button": "バフGUIの切り替え",
+        "title": "修飾子 & 設定",
+        "settings": "設定",
+        "language": "言語",
+        "font_size": "フォントサイズ",
+        "font_size_apply": "適用",
+        "about": "情報",
+        "author": "作者",
+        "translator": "翻訳者",
+        "version": "バージョン",
+        "options": "オプション",
+        "disable_all": "すべて無効化",
+        "enabled_buffs": "有効なバフ",
+        "nothing_enabled": "有効なものはありません",
+        "character_bonus_stats": "キャラクターステータスにボーナスモードを使用する",
+        "character_bonus_stats_tooltip": "ボーナスモードでは、設定した値はステータスを直接設定するのではなく、基本ステータスに加算されるボーナス値として扱われます。",
+        "disable": "無効化",
+        "bindings": {
+            "title": "キー設定",
+            "keyboard": "キーボード",
+            "gamepad": "コントローラー",
+            "remove": "削除",
+            "add_keyboard": "新しいキーボードのバインドを追加",
+            "add_gamepad": "新しいコントローラーのバインドを追加",
+            "choose_modification": "変更を選択",
+            "on_value": "有効値",
+            "to_listen": "入力を待機",
+            "listening": "入力を待機中",
+            "save": "保存",
+            "cancel": "キャンセル",
+            "enabled": "が有効になりました。",
+            "disabled": "が無効になりました。",
+            "set_to": "が %d に設定されました。"
+        }
+    },
+    "base": {
+        "disabled": "無効"
+    },
+    "miscellaneous": {
+        "title": "その他",
+        "akuma": {
+            "title": "豪鬼",
+            "instant_drive_gauge": "ドライブゲージ即時溜め",
+            "gou_hadoken_max_level": "豪波動拳最大レベル"
+        },
+        "water_gun": {
+            "title": "水鉄砲",
+            "unlimited_ammo": "弾無限"
+        },
+        "pictomancy": {
+            "title": "ピクトマンサー",
+            "state": {
+                "title": "絵画魔法状態",
+                "pom": "ピクトポンポン",
+                "wing": "ピクトウィング",
+                "mog": "モーグリストリーム"
+            },
+            "instant_cooldown": "即時クールダウン"
+        }
+    },
+    "character": {
+        "title": "キャラクター",
+        "stamina": {
+            "title": "スタミナ",
+            "max": "最大スタミナ",
+            "unlimited": "無限スタミナ"
+        },
+        "health": {
+            "title": "体力",
+            "max": "最大体力",
+            "unlimited": "無限体力",
+            "healing": "回復",
+            "healing_tooltip": "不足している体力が回復可能になります。"
+        },
+        "blights_and_conditions": {
+            "title": "属性・状態異常",
+            "tooltip": "属性や状態異常を無効化します",
+            "blights": {
+                "title": "属性異常",
+                "fire": "火",
+                "water": "水",
+                "ice": "氷",
+                "thunder": "雷",
+                "dragon": "龍",
+                "all": "すべて"
+            },
+            "conditions": {
+                "title": "状態異常",
+                "poison": "毒",
+                "sleep": "睡眠",
+                "paralyze": "麻痺",
+                "blast": "爆破",
+                "stun": "気絶",
+                "defense_down": "防御力低下",
+                "bleed": "裂傷",
+                "stench": "悪臭",
+                "sticky": "粘着",
+                "frenzy": "狂竜症",
+                "frozen": "氷結",
+                "bubble": "泡",
+                "hp_reduction": "最大HP減少",
+                "all": "すべて"
+            }
+        },
+        "item_buffs": {
+            "title": "アイテム強化",
+            "might_seed": "怪力の種",
+            "might_pill": "怪力の丸薬",
+            "adamant_seed": "忍耐の種",
+            "adamant_pill": "忍耐の丸薬",
+            "demon_drug": "鬼人薬",
+            "demon_powder": "鬼人の粉塵",
+            "hardshell_powder": "硬化の粉塵",
+            "mega_demondrug": "鬼人薬グレート",
+            "armor_skin": "硬化薬",
+            "mega_armorskin": "硬化薬グレート",
+            "cool_drink": "クーラードリンク",
+            "hot_drink": "ホットドリンク",
+            "dash_juice": "強走薬",
+            "imunizer": "活力剤"
+        },
+        "stats": {
+            "title": "ステータス",
+            "attack": "攻撃力",
+            "defence": "防御力",
+            "critical_chance": "会心率",
+            "elemental_attack": "属性攻撃力",
+            "defence_attributes": {
+                "title": "属性耐性",
+                "value": "耐性値 %s",
+                "fire_enable": "火属性耐性",
+                "water_enable": "水属性耐性",
+                "ice_enable": "氷属性耐性",
+                "thunder_enable": "雷属性耐性",
+                "dragon_enable": "龍属性耐性"
+            },
+            "element": {
+                "title": "属性",
+                "none": "なし",
+                "fire": "火",
+                "water": "水",
+                "ice": "氷",
+                "thunder": "雷",
+                "dragon": "龍",
+                "poison": "毒",
+                "paralyze": "麻痺",
+                "sleep": "睡眠",
+                "blast": "爆破"
+            }
+        },
+        "mantles": {
+            "title": "装衣",
+            "instant_cooldown": "即時クールダウン",
+            "unlimited_duration": "持続時間無制限"
+        },
+        "meals": {
+            "title": "食事",
+            "no_ticket_consumption": "チケット消費なし",
+            "no_ingredient_consumption": "食材消費なし",
+            "unlimited_timer": "食事効果時間無制限"
+        },
+        "invincible": "無敵",
+        "invincible_tooltip": "ダメージ、ノックバック、ひるみ、状態異常を受けません。",
+        "unlimited_sharpness": "斬れ味無限",
+        "unlimited_consumables": "消費アイテム無限",
+        "unlimited_slingers": "スリンガー弾無限"
+    },
+    "skills": {
+        "title": "スキル",
+        "tooltip": "発動条件のみを解除します。\n   ほとんどのスキルは装備している必要があります。\n   (?)が付いているスキルは未装備でも機能します。",
+        "no_skill_required": "スキル未装備でも有効化",
+        "protective_polish": "剛刃研磨",
+        "jin_dahaads_revolt": "凍峰竜の反逆",
+        "doshagumas_might": "闢獣の力",
+        "xu_wus_vigor": "暗器蛸の力",
+        "latent_power": "力の解放",
+        "guardians_pulse": "護竜の脈動",
+        "offensive_guard": {
+            "enabled": "攻めの守勢",
+            "always_perfectly_timed": "常にジャストガード判定"
+        },
+        "scale_layering": "鱗張りの技法",
+        "buttery_leathercraft": "革細工の柔性",
+        "lords_fury": "ヌシの憤激",
+        "agitator": "挑戦者",
+        "counterstrike": "逆襲",
+        "coalescence": "災禍転福",
+        "uth_dans_cover": "波衣竜の守護",
+        "maximum_might": "渾身",
+        "ambush": "急襲",
+        "lords_favor": "ヌシの誇り",
+        "adrenaline_rush": "巧撃",
+        "peak_performance": "フルチャージ",
+        "azure_bolt": {
+            "enabled": "蒼雷一閃",
+            "no_cooldown": "クールダウンなし"
+        },
+        "seregios_tenacity": "千刃竜の闘志",
+        "synthetic_shield": "人造竜の守護",
+        "darkside": {
+            "enabled": "暗黒騎士の証",
+            "no_cooldown": "クールダウンなし"
+        },
+        "luck": "幸運",
+        "burst": {
+            "enabled": "連撃",
+            "infinite_interval": "猶予時間無限",
+            "infinite_timer": "効果時間無限"
+        },
+        "blackest_night_no_cooldown": "ブラックナイト クールダウンなし",
+        "critical_draw": "抜刀術【技】",
+        "punishing_draw": "抜刀術【力】",
+        "convert_element_no_cooldown": "属性変換 クールダウンなし",
+        "capture_master": "捕獲名人",
+        "carving_master": "剥ぎ取り名人",
+        "slicked_blade": "濡れ刃紋"
+    },
+    "great_sword": {
+        "title": "大剣",
+        "true_charge_boost": "真・溜め斬り強化",
+        "true_charge_boost_tooltip": "真・溜め斬りの初撃ダメージ増加",
+        "charge_level": "溜め段階",
+        "instant_charge": "即時溜め"
+    },
+    "sword_and_shield": {
+        "title": "片手剣"
+    },
+    "dual_blades": {
+        "title": "双剣",
+        "demon_gauge": "鬼人ゲージ最大",
+        "demon_boost": "鬼人強化を発動"
+    },
+    "long_sword": {
+        "title": "太刀",
+        "aura_level": "練気レベル",
+        "max_aura_gauge": "練気ゲージ最大",
+        "max_spirit_gauge": "気刃ゲージ最大"
+    },
+    "insect_glaive": {
+        "title": "操虫棍",
+        "kinsect": {
+            "title": "猟虫",
+            "power": "攻撃力",
+            "speed": "速度",
+            "recovery": "回復力",
+            "unlimited_stamina": "無限スタミナ",
+            "fast_charge": "高速チャージ",
+            "charge_time": "チャージ時間 %",
+            "charge_time_tooltip": "「チャージ時間 %」は、最大チャージに必要な時間を元の時間の割合として設定します。\n値が小さいほど高速チャージになります。"
+        },
+        "red": "赤エキス",
+        "orange": "橙エキス",
+        "white": "白エキス",
+        "infinite_air_attacks": "空中攻撃無限",
+        "fast_charge": "高速チャージ",
+        "charge_time": "チャージ時間 %",
+        "charge_time_tooltip": "「チャージ時間 %」は、最大チャージに必要な時間を元の時間の割合として設定します。\n値が小さいほど高速チャージになります。",
+        "unrestricted_charge": "制限なしのチャージ",
+        "unrestricted_charge_tooltip": "通常チャージできない場面（溜め攻撃中、納刀時など）でもチャージ可能にする"
+    },
+    "hammer": {
+        "title": "ハンマー",
+        "charge_level": "溜め段階",
+        "super_charge_level": "最大溜め",
+        "instant_charge": "即時溜め"
+    },
+    "hunting_horn": {
+        "title": "狩猟笛",
+        "unlimited_echo_bubbles": "旋律効果無限"
+    },
+    "lance": {
+        "title": "ランス",
+        "counter_charge_level": "カウンターチャージレベル",
+        "rush_level": "突進レベル"
+    },
+    "gunlance": {
+        "title": "ガンランス",
+        "shell_level": "砲撃レベル",
+        "infinite_wyvern_fire": "竜撃砲無限",
+        "instant_charge": "即時溜め",
+        "unlimited_ammo": "弾無限"
+    },
+    "bow": {
+        "title": "弓",
+        "charge_level": "溜めレベル",
+        "all_arrow_types": "全矢種使用可能",
+        "unlimited_bottles": "ビン無限",
+        "tetrad_shot_active": "四連射サポート有効",
+        "unlimited_bladescale": "無限刃鱗増装",
+        "max_trick_arrow_gauge": "トリックアローゲージ最大",
+        "always_critical_distance": "常にクリティカル距離",
+        "unlimited_tracer_duration": "導ノ矢の持続時間無制限"
+    },
+    "light_bowgun": {
+        "title": "ライトボウガン",
+        "max_special_ammo": "特殊弾最大",
+        "max_rapid_shot": "速射最大",
+        "max_eagle_shot": "集中特攻弾【射鵰】最大",
+        "instant_eagle_shot_charge": "集中特攻弾【射鵰】即時溜め",
+        "unlimited_ammo": "弾無限",
+        "unlimited_bladescale": "無限刃鱗増装",
+        "no_reload": "リロード不要",
+        "tetrad_shot_active": "四連射サポート有効",
+        "no_recoil": "反動なし",
+        "no_knockback": "のけぞり無効",
+        "all_rapid_fire": "全弾速射",
+        "shell_level": "砲撃レベル",
+        "full_auto": "フルオート",
+        "always_critical_distance": "常にクリティカル距離",
+        "all_ammo_types": "全弾種使用可能"
+    },
+    "heavy_bowgun": {
+        "title": "ヘビィボウガン",
+        "max_special_ammo": "特殊弾最大",
+        "max_wyvern_howl": "集中特攻弾【竜吼】最大",
+        "max_gatling_hits": "ガトリングヒット数最大",
+        "max_gatling_hits_tooltip": "竜熱機関竜弾にのみ影響",
+        "unlimited_ammo": "弾無限",
+        "unlimited_bladescale": "無限刃鱗増装",
+        "no_reload": "リロード不要",
+        "tetrad_shot_active": "四連射サポート有効",
+        "no_recoil": "反動なし",
+        "no_knockback": "のけぞり無効",
+        "shell_level": "砲撃レベル",
+        "full_auto": "フルオート",
+        "always_critical_distance": "常にクリティカル距離",
+        "all_ammo_types": "全弾種使用可能"
+    },
+    "charge_blade": {
+        "title": "チャージアックス",
+        "max_phials": "ビン最大",
+        "overcharge_phials": "ビン超過",
+        "shield_enhanced": "シールド強化",
+        "sword_enhanced": "剣強化",
+        "axe_enhanced": "斧強化"
+    },
+    "switch_axe": {
+        "title": "スラッシュアックス",
+        "max_charge": "チャージ最大",
+        "max_sword_charge": "剣モードゲージ最大",
+        "powered_axe": "斧モード強化"
     }
-  },
-  "base": {
-    "disabled": "無効"
-  },
-  "miscellaneous": {
-    "title": "その他",
-    "akuma": {
-      "title": "豪鬼",
-      "instant_drive_gauge": "ドライブゲージ即時溜め",
-      "gou_hadoken_max_level": "豪波動拳最大レベル"
-    },
-    "water_gun": {
-      "title": "水鉄砲",
-      "unlimited_ammo": "弾無限"
-    },
-    "pictomancy": {
-      "title": "ピクトマンサー",
-      "state": {
-        "title": "絵画魔法状態",
-        "pom": "ピクトポンポン",
-        "wing": "ピクトウィング",
-        "mog": "モーグリストリーム"
-      },
-      "instant_cooldown": "即時クールダウン"
-    }
-  },
-  "character": {
-    "title": "キャラクター",
-    "stamina": {
-      "title": "スタミナ",
-      "max": "最大スタミナ",
-      "unlimited": "無限スタミナ"
-    },
-    "health": {
-      "title": "体力",
-      "max": "最大体力",
-      "unlimited": "無限体力",
-      "healing": "回復",
-      "healing_tooltip": "不足している体力が回復可能になります。"
-    },
-    "blights_and_conditions": {
-      "title": "属性・状態異常",
-      "tooltip": "属性や状態異常を無効化します",
-      "blights": {
-        "title": "属性異常",
-        "fire": "火",
-        "water": "水",
-        "ice": "氷",
-        "thunder": "雷",
-        "dragon": "龍",
-        "all": "すべて"
-      },
-      "conditions": {
-        "title": "状態異常",
-        "poison": "毒",
-        "sleep": "睡眠",
-        "paralyze": "麻痺",
-        "blast": "爆破",
-        "stun": "気絶",
-        "defense_down": "防御力低下",
-        "bleed": "裂傷",
-        "stench": "悪臭",
-        "sticky": "粘着",
-        "frenzy": "狂竜症",
-        "frozen": "氷結",
-        "bubble": "泡",
-        "hp_reduction": "最大HP減少",
-        "all": "すべて"
-      }
-    },
-    "item_buffs": {
-      "title": "アイテム強化",
-      "might_seed": "怪力の種",
-      "might_pill": "怪力の丸薬",
-      "adamant_seed": "忍耐の種",
-      "adamant_pill": "忍耐の丸薬",
-      "demon_drug": "鬼人薬",
-      "demon_powder": "鬼人の粉塵",
-      "hardshell_powder": "硬化の粉塵",
-      "mega_demondrug": "鬼人薬グレート",
-      "armor_skin": "硬化薬",
-      "mega_armorskin": "硬化薬グレート",
-      "cool_drink": "クーラードリンク",
-      "hot_drink": "ホットドリンク",
-      "dash_juice": "強走薬",
-      "imunizer": "活力剤"
-    },
-    "stats": {
-      "title": "ステータス",
-      "attack": "攻撃力",
-      "defence": "防御力",
-      "critical_chance": "会心率",
-      "elemental_attack": "属性攻撃力",
-      "defence_attributes": {
-        "title": "属性耐性",
-        "value": "耐性値 %s",
-        "fire_enable": "火属性耐性",
-        "water_enable": "水属性耐性",
-        "ice_enable": "氷属性耐性",
-        "thunder_enable": "雷属性耐性",
-        "dragon_enable": "龍属性耐性"
-      },
-      "element": {
-        "title": "属性",
-        "none": "なし",
-        "fire": "火",
-        "water": "水",
-        "ice": "氷",
-        "thunder": "雷",
-        "dragon": "龍",
-        "poison": "毒",
-        "paralyze": "麻痺",
-        "sleep": "睡眠",
-        "blast": "爆破"
-      }
-    },
-    "mantles": {
-      "title": "装衣",
-      "instant_cooldown": "即時クールダウン",
-      "unlimited_duration": "持続時間無制限"
-    },
-    "meals": {
-      "title": "食事",
-      "no_ticket_consumption": "チケット消費なし",
-      "no_ingredient_consumption": "食材消費なし",
-      "unlimited_timer": "食事効果時間無制限"
-    },
-    "invincible": "無敵",
-    "invincible_tooltip": "ダメージ、ノックバック、ひるみ、状態異常を受けません。",
-    "unlimited_sharpness": "斬れ味無限",
-    "unlimited_consumables": "消費アイテム無限",
-    "unlimited_slingers": "スリンガー弾無限"
-  },
-  "skills": {
-    "title": "スキル",
-    "tooltip": "発動条件のみを解除します。\n   ほとんどのスキルは装備している必要があります。\n   (?)が付いているスキルは未装備でも機能します。",
-    "no_skill_required": "スキル未装備でも有効化",
-    "protective_polish": "剛刃研磨",
-    "jin_dahaads_revolt": "凍峰竜の反逆",
-    "doshagumas_might": "闢獣の力",
-    "xu_wus_vigor": "暗器蛸の力",
-    "latent_power": "力の解放",
-    "guardians_pulse": "護竜の脈動",
-    "offensive_guard": {
-      "enabled": "攻めの守勢",
-      "always_perfectly_timed": "常にジャストガード判定"
-    },
-    "scale_layering": "鱗張りの技法",
-    "buttery_leathercraft": "革細工の柔性",
-    "lords_fury": "ヌシの憤激",
-    "agitator": "挑戦者",
-    "counterstrike": "逆襲",
-    "coalescence": "災禍転福",
-    "uth_dans_cover": "波衣竜の守護",
-    "maximum_might": "渾身",
-    "ambush": "急襲",
-    "lords_favor": "ヌシの誇り",
-    "adrenaline_rush": "巧撃",
-    "peak_performance": "フルチャージ",
-    "azure_bolt": {
-      "enabled": "蒼雷一閃",
-      "no_cooldown": "クールダウンなし"
-    },
-    "seregios_tenacity": "千刃竜の闘志",
-    "synthetic_shield": "人造竜の守護",
-    "darkside": {
-      "enabled": "暗黒騎士の証",
-      "no_cooldown": "クールダウンなし"
-    },
-    "luck": "幸運",
-    "burst": {
-      "enabled": "連撃",
-      "infinite_interval": "猶予時間無限",
-      "infinite_timer": "効果時間無限"
-    },
-    "blackest_night_no_cooldown": "ブラックナイト クールダウンなし",
-    "critical_draw": "抜刀術【技】",
-    "punishing_draw": "抜刀術【力】",
-    "convert_element_no_cooldown": "属性変換 クールダウンなし",
-    "capture_master": "捕獲名人",
-    "carving_master": "剥ぎ取り名人",
-    "slicked_blade": "濡れ刃紋"
-  },
-  "great_sword": {
-    "title": "大剣",
-    "true_charge_boost": "真・溜め斬り強化",
-    "true_charge_boost_tooltip": "真・溜め斬りの初撃ダメージ増加",
-    "charge_level": "溜め段階",
-    "instant_charge": "即時溜め"
-  },
-  "sword_and_shield": {
-    "title": "片手剣"
-  },
-  "dual_blades": {
-    "title": "双剣",
-    "demon_gauge": "鬼人ゲージ最大",
-    "demon_boost": "鬼人強化を発動"
-  },
-  "long_sword": {
-    "title": "太刀",
-    "aura_level": "練気レベル",
-    "max_aura_gauge": "練気ゲージ最大",
-    "max_spirit_gauge": "気刃ゲージ最大"
-  },
-  "insect_glaive": {
-    "title": "操虫棍",
-    "kinsect": {
-      "title": "猟虫",
-      "power": "攻撃力",
-      "speed": "速度",
-      "recovery": "回復力",
-      "unlimited_stamina": "無限スタミナ",
-      "fast_charge": "高速チャージ",
-      "charge_time": "チャージ時間 %",
-      "charge_time_tooltip": "「チャージ時間 %」は、最大チャージに必要な時間を元の時間の割合として設定します。\n値が小さいほど高速チャージになります。"
-    },
-    "red": "赤エキス",
-    "orange": "橙エキス",
-    "white": "白エキス",
-    "infinite_air_attacks": "空中攻撃無限",
-    "fast_charge": "高速チャージ",
-    "charge_time": "チャージ時間 %",
-    "charge_time_tooltip": "「チャージ時間 %」は、最大チャージに必要な時間を元の時間の割合として設定します。\n値が小さいほど高速チャージになります。",
-    "unrestricted_charge": "制限なしのチャージ",
-    "unrestricted_charge_tooltip": "通常チャージできない場面（溜め攻撃中、納刀時など）でもチャージ可能にする"
-  },
-  "hammer": {
-    "title": "ハンマー",
-    "charge_level": "溜め段階",
-    "super_charge_level": "最大溜め",
-    "instant_charge": "即時溜め"
-  },
-  "hunting_horn": {
-    "title": "狩猟笛",
-    "unlimited_echo_bubbles": "旋律効果無限"
-  },
-  "lance": {
-    "title": "ランス",
-    "counter_charge_level": "カウンターチャージレベル",
-    "rush_level": "突進レベル"
-  },
-  "gunlance": {
-    "title": "ガンランス",
-    "shell_level": "砲撃レベル",
-    "infinite_wyvern_fire": "竜撃砲無限",
-    "instant_charge": "即時溜め",
-    "unlimited_ammo": "弾無限"
-  },
-  "bow": {
-    "title": "弓",
-    "charge_level": "溜めレベル",
-    "all_arrow_types": "全矢種使用可能",
-    "unlimited_bottles": "ビン無限",
-    "tetrad_shot_active": "四連射サポート有効",
-    "unlimited_bladescale": "無限刃鱗増装",
-    "max_trick_arrow_gauge": "トリックアローゲージ最大",
-    "always_critical_distance": "常にクリティカル距離",
-    "unlimited_tracer_duration": "導ノ矢の持続時間無制限"
-  },
-  "light_bowgun": {
-    "title": "ライトボウガン",
-    "max_special_ammo": "特殊弾最大",
-    "max_rapid_shot": "速射最大",
-    "max_eagle_shot": "集中特攻弾【射鵰】最大",
-    "instant_eagle_shot_charge": "集中特攻弾【射鵰】即時溜め",
-    "unlimited_ammo": "弾無限",
-    "unlimited_bladescale": "無限刃鱗増装",
-    "no_reload": "リロード不要",
-    "tetrad_shot_active": "四連射サポート有効",
-    "no_recoil": "反動なし",
-    "no_knockback": "のけぞり無効",
-    "all_rapid_fire": "全弾速射",
-    "shell_level": "砲撃レベル",
-    "full_auto": "フルオート",
-    "always_critical_distance": "常にクリティカル距離",
-    "all_ammo_types": "全弾種使用可能"
-  },
-  "heavy_bowgun": {
-    "title": "ヘビィボウガン",
-    "max_special_ammo": "特殊弾最大",
-    "max_wyvern_howl": "集中特攻弾【竜吼】最大",
-    "max_gatling_hits": "ガトリングヒット数最大",
-    "max_gatling_hits_tooltip": "竜熱機関竜弾にのみ影響",
-    "unlimited_ammo": "弾無限",
-    "unlimited_bladescale": "無限刃鱗増装",
-    "no_reload": "リロード不要",
-    "tetrad_shot_active": "四連射サポート有効",
-    "no_recoil": "反動なし",
-    "no_knockback": "のけぞり無効",
-    "shell_level": "砲撃レベル",
-    "full_auto": "フルオート",
-    "always_critical_distance": "常にクリティカル距離",
-    "all_ammo_types": "全弾種使用可能"
-  },
-  "charge_blade": {
-    "title": "チャージアックス",
-    "max_phials": "ビン最大",
-    "overcharge_phials": "ビン超過",
-    "shield_enhanced": "シールド強化",
-    "sword_enhanced": "剣強化",
-    "axe_enhanced": "斧強化"
-  },
-  "switch_axe": {
-    "title": "スラッシュアックス",
-    "max_charge": "チャージ最大",
-    "max_sword_charge": "剣モードゲージ最大",
-    "powered_axe": "斧モード強化"
-  }
 }
