@@ -168,7 +168,8 @@
         "invincible_tooltip": "Vous ne subissez aucun dégât, aucune projection, aucun recul et aucune altération d'état.",
         "unlimited_sharpness": "Tranchant illimité",
         "unlimited_consumables": "Consommables illimités",
-        "unlimited_slingers": "Munitions de lance-pierre illimitées"
+        "unlimited_slingers": "Munitions de lance-pierre illimitées",
+        "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers (*)"
     },
     "skills": {
         "title": "Skills (*)",

@@ -89,11 +89,13 @@ local Module = ModuleBase:new("character", {
     unlimited_sharpness = false,
     unlimited_consumables = false,
     unlimited_slingers = false,
+    unlimited_lucky_vouchers = false,
 })
 
 -- Local variables
 local skip_consumable_use = false
 local slinger_skip_active = false
+local basic_param_util = sdk.find_type_definition("app.BasicParamUtil")
 
 -- Item Buffs
 local ITEM_BUFFS_DATA = {
@@ -404,6 +406,12 @@ function Module.create_hooks()
         
         -- Run in function so they can be updated from the UI as well
         Module:update_cached_modifications(managed)
+        
+        -- Lucky Vouchers, add 1 when empty
+        if Module.data.unlimited_lucky_vouchers and basic_param_util:get_method("getTicketNum()"):call(nil) == 0 then
+            basic_param_util:get_method("addTicket(System.Int32)"):call(nil, 1)
+        end
+
    end)
 
    --- Update character stats
@@ -598,6 +606,14 @@ function Module.create_hooks()
         return retval
     end)
 
+    -- Lucky Vouchers (the game spends them with addTicket(-1))
+    sdk.hook(sdk.find_type_definition("app.savedata.cBasicParam"):get_method("addTicket(System.Int32)"), function(args)
+        if not Module.data.unlimited_lucky_vouchers then return end
+        local amount = sdk.to_int64(args[3]) & 0xFFFFFFFF -- Int32 arg
+        if amount >= 0x80000000 then -- Check if the amount is negative
+            return sdk.PreHookResult.SKIP_ORIGINAL
+        end
+    end)
 
 end
 
@@ -862,6 +878,9 @@ function Module.add_ui()
         any_changed = any_changed or changed
         
         changed, Module.data.unlimited_slingers = imgui.checkbox(Language.get(languagePrefix .. "unlimited_slingers"), Module.data.unlimited_slingers)
+        any_changed = any_changed or changed
+
+        changed, Module.data.unlimited_lucky_vouchers = imgui.checkbox(Language.get(languagePrefix .. "unlimited_lucky_vouchers"), Module.data.unlimited_lucky_vouchers)
         any_changed = any_changed or changed
             
 

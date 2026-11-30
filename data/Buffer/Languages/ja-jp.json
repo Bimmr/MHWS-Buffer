@@ -168,7 +168,8 @@
         "invincible_tooltip": "ダメージ、ノックバック、ひるみ、状態異常を受けません。",
         "unlimited_sharpness": "斬れ味無限",
         "unlimited_consumables": "消費アイテム無限",
-        "unlimited_slingers": "スリンガー弾無限"
+        "unlimited_slingers": "スリンガー弾無限",
+        "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers (*)"
     },
     "skills": {
         "title": "Skills (*)",
