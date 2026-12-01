@@ -38,9 +38,11 @@
             "set_to": "가 %d로 설정되었습니다."
         }
     },
+
     "base": {
         "disabled": "비활성화"
     },
+
     "miscellaneous": {
         "title": "기타",
         "akuma": {
@@ -63,6 +65,7 @@
             "instant_cooldown": "회화 마법 즉시 쿨다운"
         }
     },
+
     "character": {
         "title": "캐릭터",
         "stamina": {
@@ -124,6 +127,11 @@
             "dash_juice": "강주약",
             "imunizer": "활력제"
         },
+        "mantles": {
+            "title": "복장",
+            "instant_cooldown": "복장 즉시 쿨다운",
+            "unlimited_duration": "복장 지속시간 무제한"
+        },
         "stats": {
             "title": "능력치",
             "attack": "공격력",
@@ -140,23 +148,18 @@
                 "dragon_enable": "용 속성 저항"
             },
             "element": {
-            "title": "속성",
-            "none": "속성 없음",
-            "fire": "불",
-            "water": "물",
-            "ice": "얼음",
-            "thunder": "번개",
-            "dragon": "용",
-            "poison": "독",
-            "paralyze": "마비",
-            "sleep": "수면",
-            "blast": "폭발"
+                "title": "속성",
+                "none": "속성 없음",
+                "fire": "불",
+                "water": "물",
+                "ice": "얼음",
+                "thunder": "번개",
+                "dragon": "용",
+                "poison": "독",
+                "paralyze": "마비",
+                "sleep": "수면",
+                "blast": "폭발"
             }
-        },
-        "mantles": {
-            "title": "복장",
-            "instant_cooldown": "복장 즉시 쿨다운",
-            "unlimited_duration": "복장 지속시간 무제한"
         },
         "meals": {
             "title": "식사",
@@ -171,6 +174,7 @@
         "unlimited_slingers": "슬링어 탄약 무한",
         "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers (*)"
     },
+
     "skills": {
         "title": "Skills (*)",
         "tooltip": "This just removes the activation condition.\n   You still need the skill equipped for most.\n   Skills with a (?) work without the skill equipped. (*)",
@@ -221,6 +225,7 @@
         "carving_master": "Carving Master (*)",
         "slicked_blade": "Slicked Blade (*)"
     },
+
     "great_sword": {
         "title": "대검",
         "true_charge_boost": "진정한 참모아 강화",
@@ -228,20 +233,24 @@
         "charge_level": "차지 레벨",
         "instant_charge": "즉시 참모아 시전"
     },
+
     "sword_and_shield": {
         "title": "한손검"
     },
+
     "dual_blades": {
         "title": "쌍검",
         "demon_gauge": "귀인화 게이지 최대",
         "demon_boost": "귀인 강화 발동"
     },
+
     "long_sword": {
         "title": "태도",
         "aura_level": "연기 게이지 레벨",
         "max_aura_gauge": "연기 게이지 최대",
         "max_spirit_gauge": "코팅 레벨 최대"
     },
+
     "insect_glaive": {
         "title": "조충곤",
         "kinsect": {
@@ -264,21 +273,25 @@
         "unrestricted_charge": "충전 제한 없음",
         "unrestricted_charge_tooltip": "일반적으로 충전할 수 없는 상황(축적 공격 중, 납도 등)에서도 충전이 가능하도록 합니다."
     },
+
     "hammer": {
         "title": "해머",
         "charge_level": "차지 레벨",
         "super_charge_level": "슈퍼 차지 레벨",
         "instant_charge": "즉시 참모아 시전"
     },
+
     "hunting_horn": {
         "title": "수렵피리",
         "unlimited_echo_bubbles": "선율 효과 영구 지속"
     },
+
     "lance": {
         "title": "랜스",
         "counter_charge_level": "카운터 차지 레벨",
         "rush_level": "돌진 레벨"
     },
+
     "gunlance": {
         "title": "건랜스",
         "shell_level": "포격 레벨",
@@ -286,6 +299,7 @@
         "instant_charge": "즉시 충전",
         "unlimited_ammo": "포탄 무한"
     },
+
     "bow": {
         "title": "활",
         "charge_level": "차지 레벨",
@@ -297,6 +311,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "unlimited_tracer_duration": "Unlimited tracer duration (*)"
     },
+
     "light_bowgun": {
         "title": "라이트 보우건",
         "max_special_ammo": "특수탄 최대",
@@ -309,12 +324,13 @@
         "tetrad_shot_active": "4중 연사 활성화",
         "no_recoil": "반동 없음",
         "no_knockback": "움찔 없음",
-        "shell_level": "탄 레벨",
         "all_rapid_fire": "모든 탄약 속사",
+        "shell_level": "탄 레벨",
         "full_auto": "모든 탄약 연사",
         "always_critical_distance": "Always critical distance (*)",
         "all_ammo_types": "All ammo types (*)"
     },
+
     "heavy_bowgun": {
         "title": "헤비 보우건",
         "max_special_ammo": "특수탄 최대",
@@ -332,6 +348,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "all_ammo_types": "All ammo types (*)"
     },
+
     "charge_blade": {
         "title": "차지 액스",
         "max_phials": "병 갯수 최대",
@@ -340,6 +357,7 @@
         "sword_enhanced": "검 강화",
         "axe_enhanced": "도끼 강화"
     },
+
     "switch_axe": {
         "title": "슬래시 액스",
         "max_charge": "슬래시(도끼) 게이지 최대",
@@ -347,7 +365,3 @@
         "powered_axe": "고출력 상태"
     }
 }
-
-
-
-

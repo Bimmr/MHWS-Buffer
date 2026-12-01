@@ -1,6 +1,7 @@
 {
     "_TRANSLATOR": "syarukasu, Ruri73, 9c5s",
     "_LANGUAGE_NAME": "日本語 (JP)",
+
     "window": {
         "toggle_button": "バフGUIの切り替え",
         "title": "修飾子 & 設定",
@@ -37,9 +38,11 @@
             "set_to": "が %d に設定されました。"
         }
     },
+
     "base": {
         "disabled": "無効"
     },
+
     "miscellaneous": {
         "title": "その他",
         "akuma": {
@@ -62,6 +65,7 @@
             "instant_cooldown": "即時クールダウン"
         }
     },
+
     "character": {
         "title": "キャラクター",
         "stamina": {
@@ -123,6 +127,11 @@
             "dash_juice": "強走薬",
             "imunizer": "活力剤"
         },
+        "mantles": {
+            "title": "装衣",
+            "instant_cooldown": "即時クールダウン",
+            "unlimited_duration": "持続時間無制限"
+        },
         "stats": {
             "title": "ステータス",
             "attack": "攻撃力",
@@ -152,11 +161,6 @@
                 "blast": "爆破"
             }
         },
-        "mantles": {
-            "title": "装衣",
-            "instant_cooldown": "即時クールダウン",
-            "unlimited_duration": "持続時間無制限"
-        },
         "meals": {
             "title": "食事",
             "no_ticket_consumption": "チケット消費なし",
@@ -170,6 +174,7 @@
         "unlimited_slingers": "スリンガー弾無限",
         "unlimited_lucky_vouchers": "激運チケット無限"
     },
+
     "skills": {
         "title": "スキル",
         "tooltip": "発動条件のみを解除します。\n   ほとんどのスキルは装備している必要があります。\n   (?)が付いているスキルは未装備でも機能します。",
@@ -220,6 +225,7 @@
         "carving_master": "剥ぎ取り名人",
         "slicked_blade": "濡れ刃紋"
     },
+
     "great_sword": {
         "title": "大剣",
         "true_charge_boost": "真・溜め斬り強化",
@@ -227,20 +233,24 @@
         "charge_level": "溜め段階",
         "instant_charge": "即時溜め"
     },
+
     "sword_and_shield": {
         "title": "片手剣"
     },
+
     "dual_blades": {
         "title": "双剣",
         "demon_gauge": "鬼人ゲージ最大",
         "demon_boost": "鬼人強化を発動"
     },
+
     "long_sword": {
         "title": "太刀",
         "aura_level": "練気レベル",
         "max_aura_gauge": "練気ゲージ最大",
         "max_spirit_gauge": "気刃ゲージ最大"
     },
+
     "insect_glaive": {
         "title": "操虫棍",
         "kinsect": {
@@ -263,21 +273,25 @@
         "unrestricted_charge": "制限なしのチャージ",
         "unrestricted_charge_tooltip": "通常チャージできない場面（溜め攻撃中、納刀時など）でもチャージ可能にする"
     },
+
     "hammer": {
         "title": "ハンマー",
         "charge_level": "溜め段階",
         "super_charge_level": "最大溜め",
         "instant_charge": "即時溜め"
     },
+
     "hunting_horn": {
         "title": "狩猟笛",
         "unlimited_echo_bubbles": "旋律効果無限"
     },
+
     "lance": {
         "title": "ランス",
         "counter_charge_level": "カウンターチャージレベル",
         "rush_level": "突進レベル"
     },
+
     "gunlance": {
         "title": "ガンランス",
         "shell_level": "砲撃レベル",
@@ -285,6 +299,7 @@
         "instant_charge": "即時溜め",
         "unlimited_ammo": "弾無限"
     },
+
     "bow": {
         "title": "弓",
         "charge_level": "溜めレベル",
@@ -296,6 +311,7 @@
         "always_critical_distance": "常にクリティカル距離",
         "unlimited_tracer_duration": "導ノ矢の持続時間無制限"
     },
+
     "light_bowgun": {
         "title": "ライトボウガン",
         "max_special_ammo": "特殊弾最大",
@@ -314,6 +330,7 @@
         "always_critical_distance": "常にクリティカル距離",
         "all_ammo_types": "全弾種使用可能"
     },
+
     "heavy_bowgun": {
         "title": "ヘビィボウガン",
         "max_special_ammo": "特殊弾最大",
@@ -331,6 +348,7 @@
         "always_critical_distance": "常にクリティカル距離",
         "all_ammo_types": "全弾種使用可能"
     },
+
     "charge_blade": {
         "title": "チャージアックス",
         "max_phials": "ビン最大",
@@ -339,6 +357,7 @@
         "sword_enhanced": "剣強化",
         "axe_enhanced": "斧強化"
     },
+
     "switch_axe": {
         "title": "スラッシュアックス",
         "max_charge": "チャージ最大",

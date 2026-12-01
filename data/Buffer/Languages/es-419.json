@@ -38,9 +38,11 @@
             "set_to": "ha sido establecido a %d."
         }
     },
+
     "base": {
         "disabled": "Desactivado"
     },
+
     "miscellaneous": {
         "title": "Misceláneos",
         "akuma": {
@@ -63,6 +65,7 @@
             "instant_cooldown": "Enfriamiento instantáneo"
         }
     },
+
     "character": {
         "title": "Personaje",
         "stamina": {
@@ -171,6 +174,7 @@
         "unlimited_slingers": "Munición de eslinga ilimitada",
         "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers (*)"
     },
+
     "skills": {
         "title": "Skills (*)",
         "tooltip": "This just removes the activation condition.\n   You still need the skill equipped for most.\n   Skills with a (?) work without the skill equipped. (*)",
@@ -229,20 +233,24 @@
         "charge_level": "Nivel de carga",
         "instant_charge": "Carga instantánea"
     },
+
     "sword_and_shield": {
         "title": "Espada y Escudo"
     },
+
     "dual_blades": {
         "title": "Espadas Dobles",
         "demon_gauge": "Medidor de modo demoníaco lleno",
         "demon_boost": "Modo demoníaco ilimitado"
     },
+
     "long_sword": {
         "title": "Espada Larga",
         "aura_level": "Nivel de aura",
         "max_aura_gauge": "Medidor de aura máximo",
         "max_spirit_gauge": "Medidor espiritual máximo"
     },
+
     "insect_glaive": {
         "title": "Glaive Insecto",
         "kinsect": {
@@ -272,15 +280,18 @@
         "super_charge_level": "Nivel de super carga",
         "instant_charge": "Carga instantánea"
     },
+
     "hunting_horn": {
         "title": "Cornamusa",
         "unlimited_echo_bubbles": "Burbujas de eco ilimitadas"
     },
+
     "lance": {
         "title": "Lanza",
         "counter_charge_level": "Nivel de carga contrataque",
         "rush_level": "Nivel de embestida"
     },
+
     "gunlance": {
         "title": "Lanza Pistola",
         "shell_level": "Nivel de proyectil",
@@ -300,6 +311,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "unlimited_tracer_duration": "Unlimited tracer duration (*)"
     },
+
     "light_bowgun": {
         "title": "Ballesta Ligera",
         "max_special_ammo": "Munición especial al máximo",
@@ -318,6 +330,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "all_ammo_types": "All ammo types (*)"
     },
+
     "heavy_bowgun": {
         "title": "Ballesta Pesada",
         "max_special_ammo": "Munición especial al máximo",
@@ -344,6 +357,7 @@
         "sword_enhanced": "Espada mejorada",
         "axe_enhanced": "Hacha mejorada"
     },
+
     "switch_axe": {
         "title": "Hacha Espada",
         "max_charge": "Carga al máximo",

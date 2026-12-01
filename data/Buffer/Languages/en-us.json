@@ -1,6 +1,6 @@
 {
     "_LANGUAGE_NAME": "English (US)",
-    
+
     "window": {
         "toggle_button": "Toggle Buffer GUI",
         "title": "Modifiers & Settings",
@@ -37,9 +37,11 @@
             "set_to": "has been set to %d."
         }
     },
+
     "base": {
         "disabled": "Disabled"
     },
+
     "miscellaneous": {
         "title": "Miscellaneous",
         "akuma": {
@@ -62,6 +64,7 @@
             "instant_cooldown": "Instant cooldown"
         }
     },
+
     "character": {
         "title": "Character",
         "stamina": {
@@ -170,6 +173,7 @@
         "unlimited_slingers": "Unlimited Slinger Ammo",
         "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers"
     },
+
     "skills": {
         "title": "Skills",
         "tooltip": "This just removes the activation condition.\n   You still need the skill equipped for most.\n   Skills with a (?) work without the skill equipped.",
@@ -228,20 +232,24 @@
         "charge_level": "Charge level",
         "instant_charge": "Instant charge"
     },
+
     "sword_and_shield": {
         "title": "Sword & Shield"
     },
+
     "dual_blades": {
         "title": "Dual Blades",
         "demon_gauge": "Full demon guage",
         "demon_boost": "Activate demon boost"
     },
+
     "long_sword": {
         "title": "Long Sword",
         "aura_level": "Aura level",
         "max_aura_gauge": "Max aura gauge",
         "max_spirit_gauge": "Max spirit gauge"
     },
+
     "insect_glaive": {
         "title": "Insect Glaive",
         "kinsect": {
@@ -271,6 +279,7 @@
         "super_charge_level": "Super charge level",
         "instant_charge": "Instant charge"
     },
+
     "hunting_horn": {
         "title": "Hunting Horn",
         "unlimited_echo_bubbles": "Unlimited echo bubbles"
@@ -281,6 +290,7 @@
         "counter_charge_level": "Counter charge level",
         "rush_level": "Rush level"
     },
+
     "gunlance": {
         "title": "Gunlance",
         "shell_level": "Shell level",
@@ -300,6 +310,7 @@
         "always_critical_distance": "Always critical distance",
         "unlimited_tracer_duration": "Unlimited tracer duration"
     },
+
     "light_bowgun": {
         "title": "Light Bowgun",
         "max_special_ammo": "Max special ammo",
@@ -318,6 +329,7 @@
         "always_critical_distance": "Always critical distance",
         "all_ammo_types": "All ammo types"
     },
+
     "heavy_bowgun": {
         "title": "Heavy Bowgun",
         "max_special_ammo": "Max special ammo",
@@ -344,6 +356,7 @@
         "sword_enhanced": "Sword enhanced",
         "axe_enhanced": "Axe enhanced"
     },
+
     "switch_axe": {
         "title": "Switch Axe",
         "max_charge": "Max charge",

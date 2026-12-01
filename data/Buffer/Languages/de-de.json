@@ -38,9 +38,11 @@
             "set_to": "wurde auf %d gesetzt."
         }
     },
+
     "base": {
         "disabled": "Deaktiviert"
     },
+
     "miscellaneous": {
         "title": "Verschiedenes",
         "akuma": {
@@ -63,6 +65,7 @@
             "instant_cooldown": "Sofortige Abklingzeit"
         }
     },
+
     "character": {
         "title": "Charakter",
         "stamina": {
@@ -171,6 +174,7 @@
         "unlimited_slingers": "Unbegrenzte Schleudermunition",
         "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers (*)"
     },
+
     "skills": {
         "title": "Skills (*)",
         "tooltip": "This just removes the activation condition.\n   You still need the skill equipped for most.\n   Skills with a (?) work without the skill equipped. (*)",
@@ -229,20 +233,24 @@
         "charge_level": "Ladezustand",
         "instant_charge": "Sofortige Aufladung"
     },
+
     "sword_and_shield": {
         "title": "Schwert & Schild"
     },
+
     "dual_blades": {
         "title": "Doppelklingen",
         "demon_gauge": "Volle Daemonenverstaerkung",
         "demon_boost": "Daemonenverstaerkung aktivieren"
     },
+
     "long_sword": {
         "title": "Langschwert",
         "aura_level": "Aura level",
         "max_aura_gauge": "Maximale Auraanzeige",
         "max_spirit_gauge": "Max spirituelle Pegel"
     },
+
     "insect_glaive": {
         "title": "Insektenklinge",
         "kinsect": {
@@ -272,6 +280,7 @@
         "super_charge_level": "Super Ladezustand",
         "instant_charge": "Sofortige Aufladung"
     },
+
     "hunting_horn": {
         "title": "Jagdhorn",
         "unlimited_echo_bubbles": "Unbegrenzte Echoblasen"
@@ -282,6 +291,7 @@
         "counter_charge_level": "Konter angriff level",
         "rush_level": "Eiltempo"
     },
+
     "gunlance": {
         "title": "Waffenlanze",
         "shell_level": "Gehaeuse Level",
@@ -301,6 +311,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "unlimited_tracer_duration": "Unlimited tracer duration (*)"
     },
+
     "light_bowgun": {
         "title": "Leichtes Bogengewehr",
         "max_special_ammo": "Maximale Spezialmunition",
@@ -319,6 +330,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "all_ammo_types": "All ammo types (*)"
     },
+
     "heavy_bowgun": {
         "title": "Schweres Bogengewehr",
         "max_special_ammo": "Maximale Spezialmunition",
@@ -345,6 +357,7 @@
         "sword_enhanced": "Schwert verbessert",
         "axe_enhanced": "Axt verbessert"
     },
+
     "switch_axe": {
         "title": "Streitaxt",
         "max_charge": "Maximale Aufladung",

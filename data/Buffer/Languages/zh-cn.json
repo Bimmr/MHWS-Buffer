@@ -1,7 +1,7 @@
 {
     "_TRANSLATOR": "Jeffrey13131,Adolink",
     "_LANGUAGE_NAME": "简体中文 (CN)",
-    
+
     "window": {
         "toggle_button": "切换功能面板",
         "title": "修改项与设置",
@@ -38,9 +38,11 @@
             "set_to": "已设置为 %d"
         }
     },
+
     "base": {
         "disabled": "禁用"
     },
+
     "miscellaneous": {
         "title": "杂项",
         "akuma": {
@@ -63,6 +65,7 @@
             "instant_cooldown": "立即冷却"
         }
     },
+
     "character": {
         "title": "角色",
         "stamina": {
@@ -171,6 +174,7 @@
         "unlimited_slingers": "无限投射器弹药",
         "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers (*)"
     },
+
     "skills": {
         "title": "Skills (*)",
         "tooltip": "This just removes the activation condition.\n   You still need the skill equipped for most.\n   Skills with a (?) work without the skill equipped. (*)",
@@ -229,20 +233,24 @@
         "charge_level": "蓄力等级",
         "instant_charge": "立即蓄力"
     },
+
     "sword_and_shield": {
         "title": "单手剑"
     },
+
     "dual_blades": {
         "title": "双剑",
         "demon_gauge": "鬼人槽全满",
         "demon_boost": "激活鬼人闪身"
     },
+
     "long_sword": {
         "title": "太刀",
         "aura_level": "气刃等级",
         "max_aura_gauge": "最大气刃槽",
         "max_spirit_gauge": "最大练气槽"
     },
+
     "insect_glaive": {
         "title": "操虫棍",
         "kinsect": {
@@ -272,6 +280,7 @@
         "super_charge_level": "浑身蓄力等级",
         "instant_charge": "立即蓄力"
     },
+
     "hunting_horn": {
         "title": "狩猎笛",
         "unlimited_echo_bubbles": "无限响玉"
@@ -282,6 +291,7 @@
         "counter_charge_level": "蓄力反击等级",
         "rush_level": "突进等级"
     },
+
     "gunlance": {
         "title": "铳枪",
         "shell_level": "炮击力等级",
@@ -301,6 +311,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "unlimited_tracer_duration": "Unlimited tracer duration (*)"
     },
+
     "light_bowgun": {
         "title": "轻弩炮",
         "max_special_ammo": "无限特殊弹药",
@@ -319,6 +330,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "all_ammo_types": "All ammo types (*)"
     },
+
     "heavy_bowgun": {
         "title": "重弩炮",
         "max_special_ammo": "无限特殊弹药",
@@ -345,6 +357,7 @@
         "sword_enhanced": "强化剑形态",
         "axe_enhanced": "强化斧形态"
     },
+
     "switch_axe": {
         "title": "斩斧",
         "max_charge": "最大充能",

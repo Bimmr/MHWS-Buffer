@@ -1,7 +1,7 @@
 {
     "_TRANSLATOR": "Paver",
     "_LANGUAGE_NAME": "繁體中文 (TW)",
-    
+
     "window": {
         "toggle_button": "開關增益 GUI",
         "title": "修改器和設置",
@@ -38,9 +38,11 @@
             "set_to": "已設置為 %d。"
         }
     },
+
     "base": {
         "disabled": "禁用"
     },
+
     "miscellaneous": {
         "title": "雜項",
         "akuma": {
@@ -63,6 +65,7 @@
             "instant_cooldown": "Instant cooldown(*)"
         }
     },
+
     "character": {
         "title": "角色",
         "stamina": {
@@ -124,6 +127,11 @@
             "dash_juice": "強走藥",
             "imunizer": "活力劑"
         },
+        "mantles": {
+            "title": "衣裝",
+            "instant_cooldown": "衣裝無冷卻",
+            "unlimited_duration": "衣裝無限持續時間"
+        },
         "stats": {
             "title": "Stats(*)",
             "attack": "Attack",
@@ -153,11 +161,6 @@
                 "blast": "爆破"
             }
         },
-        "mantles": {
-            "title": "衣裝",
-            "instant_cooldown": "衣裝無冷卻",
-            "unlimited_duration": "衣裝無限持續時間"
-        },
         "meals": {
             "title": "Meals(*)",
             "no_ticket_consumption": "No ticket consumption(*)",
@@ -171,6 +174,7 @@
         "unlimited_slingers": "無限彈藥",
         "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers (*)"
     },
+
     "skills": {
         "title": "Skills (*)",
         "tooltip": "This just removes the activation condition.\n   You still need the skill equipped for most.\n   Skills with a (?) work without the skill equipped. (*)",
@@ -229,20 +233,24 @@
         "charge_level": "Charge level(*)",
         "instant_charge": "瞬間續力"
     },
+
     "sword_and_shield": {
         "title": "單手劍"
     },
+
     "dual_blades": {
         "title": "雙刀",
         "demon_gauge": "滿鬼人計量表",
         "demon_boost": "鬼人閃身狀態"
     },
+
     "long_sword": {
         "title": "太刀",
         "aura_level": "氣刃等級",
         "max_aura_gauge": "無限氣刃計量表",
         "max_spirit_gauge": "無限練氣計量表"
     },
+
     "insect_glaive": {
         "title": "操蟲棍",
         "kinsect": {
@@ -272,6 +280,7 @@
         "super_charge_level": "Super charge level(*)",
         "instant_charge": "瞬間續力"
     },
+
     "hunting_horn": {
         "title": "狩獵笛",
         "unlimited_echo_bubbles": "無限響玉"
@@ -282,6 +291,7 @@
         "counter_charge_level": "反擊續力等級",
         "rush_level": "突進等級"
     },
+
     "gunlance": {
         "title": "銃槍",
         "shell_level": "炮擊威力等級",
@@ -301,6 +311,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "unlimited_tracer_duration": "Unlimited tracer duration (*)"
     },
+
     "light_bowgun": {
         "title": "輕弩",
         "max_special_ammo": "無限特殊彈藥",
@@ -313,12 +324,13 @@
         "tetrad_shot_active": "啟用第四射擊",
         "no_recoil": "無後座力",
         "no_knockback": "No knockback (*)",
-        "shell_level": "Shell level (*)",
         "all_rapid_fire": "All rapid fire (*)",
+        "shell_level": "Shell level (*)",
         "full_auto": "Full auto (*)",
         "always_critical_distance": "Always critical distance (*)",
         "all_ammo_types": "All ammo types (*)"
     },
+
     "heavy_bowgun": {
         "title": "重弩",
         "max_special_ammo": "無限特殊彈藥",
@@ -345,6 +357,7 @@
         "sword_enhanced": "劍強化",
         "axe_enhanced": "斧強化"
     },
+
     "switch_axe": {
         "title": "斬擊斧",
         "max_charge": "無限斬擊計量表(斧能量)",
