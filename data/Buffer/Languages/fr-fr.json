@@ -1,5 +1,5 @@
 {
-     "_TRANSLATOR": "Cree",
+    "_TRANSLATOR": "Cree",
     "_LANGUAGE_NAME": "Français (France)",
 
     "window": {
@@ -38,9 +38,11 @@
             "set_to": "a été réglé(e) sur %d."
         }
     },
+
     "base": {
         "disabled": "Désactivé"
     },
+
     "miscellaneous": {
         "title": "Divers",
         "akuma": {
@@ -63,6 +65,7 @@
             "instant_cooldown": "Recharge instantanée"
         }
     },
+
     "character": {
         "title": "Personnage",
         "stamina": {
@@ -171,6 +174,7 @@
         "unlimited_slingers": "Munitions de lance-pierre illimitées",
         "unlimited_lucky_vouchers": "Unlimited Lucky Vouchers (*)"
     },
+
     "skills": {
         "title": "Skills (*)",
         "tooltip": "This just removes the activation condition.\n   You still need the skill equipped for most.\n   Skills with a (?) work without the skill equipped. (*)",
@@ -229,20 +233,24 @@
         "charge_level": "Niveau de charge",
         "instant_charge": "Charge instantanée"
     },
+
     "sword_and_shield": {
         "title": "Épée et bouclier"
     },
+
     "dual_blades": {
         "title": "Lames doubles",
         "demon_gauge": "Jauge démon pleine",
         "demon_boost": "Activer le boost démon"
     },
+
     "long_sword": {
         "title": "Épée longue",
         "aura_level": "Niveau d'aura",
         "max_aura_gauge": "Jauge d'aura au max",
         "max_spirit_gauge": "Jauge d'esprit au max"
     },
+
     "insect_glaive": {
         "title": "Insectoglaive",
         "kinsect": {
@@ -272,6 +280,7 @@
         "super_charge_level": "Niveau de super charge",
         "instant_charge": "Charge instantanée"
     },
+
     "hunting_horn": {
         "title": "Corne de chasse",
         "unlimited_echo_bubbles": "Bulles d'écho illimitées"
@@ -282,6 +291,7 @@
         "counter_charge_level": "Niveau de charge de contre",
         "rush_level": "Niveau de ruée"
     },
+
     "gunlance": {
         "title": "Lancecanon",
         "shell_level": "Niveau d'obus",
@@ -301,6 +311,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "unlimited_tracer_duration": "Unlimited tracer duration (*)"
     },
+
     "light_bowgun": {
         "title": "Fusarbalète léger",
         "max_special_ammo": "Munitions spéciales au max",
@@ -319,6 +330,7 @@
         "always_critical_distance": "Always critical distance (*)",
         "all_ammo_types": "All ammo types (*)"
     },
+
     "heavy_bowgun": {
         "title": "Fusarbalète lourd",
         "max_special_ammo": "Munitions spéciales au max",
@@ -345,6 +357,7 @@
         "sword_enhanced": "Épée renforcée",
         "axe_enhanced": "Hache renforcée"
     },
+
     "switch_axe": {
         "title": "Morpho-hache",
         "max_charge": "Charge max",

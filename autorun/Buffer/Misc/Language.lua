@@ -19,6 +19,7 @@ local Language = {
 function Language.init()
     Language.load_languages()
     Language.current = Config.get("window.language") or Language.current
+    if Language.current == "fr_fr" then Language.current = "fr-fr" end -- migrate renamed language code
     Language.font.size = Config.get("window.font_size") or Language.font.size
     Language.change(Language.current)
 end
@@ -55,7 +56,10 @@ function Language.load_languages()
         local file = files[i]
         local fileName = Utils.split(file, "\\")[#Utils.split(file, "\\")]
         local languageName = Utils.split(fileName, ".")[1]
-        Language.languages[languageName] = json.load_file(file)
+        -- fr_fr.json was renamed to fr-fr.json; skip the stale copy left behind by overwrite installs
+        if languageName ~= "fr_fr" then
+            Language.languages[languageName] = json.load_file(file)
+        end
     end
     Language.sorted = Language.sort_languages()
 end
