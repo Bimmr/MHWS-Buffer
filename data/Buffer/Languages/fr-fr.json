@@ -241,7 +241,8 @@
     "dual_blades": {
         "title": "Lames doubles",
         "demon_gauge": "Jauge démon pleine",
-        "demon_boost": "Activer le boost démon"
+        "demon_boost": "Activer le boost démon",
+        "auto_dodge": "Esquive automatique"
     },
 
     "long_sword": {

@@ -241,7 +241,8 @@
     "dual_blades": {
         "title": "Espadas Dobles",
         "demon_gauge": "Medidor de modo demoníaco lleno",
-        "demon_boost": "Modo demoníaco ilimitado"
+        "demon_boost": "Modo demoníaco ilimitado",
+        "auto_dodge": "Esquiva automática"
     },
 
     "long_sword": {

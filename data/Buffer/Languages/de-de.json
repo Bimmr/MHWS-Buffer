@@ -241,7 +241,8 @@
     "dual_blades": {
         "title": "Doppelklingen",
         "demon_gauge": "Volle Daemonenverstaerkung",
-        "demon_boost": "Daemonenverstaerkung aktivieren"
+        "demon_boost": "Daemonenverstaerkung aktivieren",
+        "auto_dodge": "Automatisches Ausweichen"
     },
 
     "long_sword": {
