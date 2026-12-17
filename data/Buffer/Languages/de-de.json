@@ -242,7 +242,8 @@
         "title": "Doppelklingen",
         "demon_gauge": "Volle Daemonenverstaerkung",
         "demon_boost": "Daemonenverstaerkung aktivieren",
-        "auto_dodge": "Automatisches Ausweichen"
+        "auto_dodge": "Automatisches Ausweichen",
+        "auto_dodge_cancel": "Angriffe für automatisches Ausweichen abbrechen"
     },
 
     "long_sword": {
