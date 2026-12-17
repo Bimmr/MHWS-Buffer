@@ -11,7 +11,8 @@ local Module = ModuleBase:new("dual_blades", {
 
 local WEAPON_DUAL_BLADES = 2 -- app.WeaponDef.TYPE.TWIN_SWORD
 local HIT_SUCCESS, HIT_PASS = 0, 2 -- app.Hit.RESULT, PASS doesn't register the hit so the same attack is reported again while it overlaps
-local DAMAGE_TYPE_NONE = -1 -- app.HitDef.DAMAGE_TYPE.NONE
+local DAMAGE_TYPE_NONE, DAMAGE_TYPE_GESTURE = -1, 5 -- app.HitDef.DAMAGE_TYPE, GESTURE makes the hunter react to a nearby attack without being interrupted
+local CONDITION_NONE = 0 -- app.HitDef.CONDITION.NONE
 local DODGE_COMMAND_FIRST, DODGE_COMMAND_LAST = 7, 12 -- app.PlayerCommand.TYPE, DODGE to DODGE_RIGHT (which ones are used depends on the action)
 local CANCEL_DODGE = 3 -- Cancel index of app.motion_track.WpCancelBase._Dodge, shared by every weapon dodge
 local LAYER_BASE = 0 -- app.AppActionDef.LAYER.BASE
@@ -22,13 +23,18 @@ local DODGE_START_FRAMES = 2 -- Invincibility starts at the end of the dodge's f
 local dodge_start_frames = 0
 local cancel_operation = nil -- Address of the app.cHunterOperation that should cancel into a dodge on its next command update
 
--- Check if the hit is a damaging attack from a monster or the environment
+-- Check if the hit is an attack from a monster or the environment that is worth dodging
 local function is_enemy_attack(hit)
     local attack = hit:get_AttackData()
     if not attack then return false end
     local attack_type = attack:get_type_definition()
     if not attack_type:is_a("app.cAttackParamEm") and not attack_type:is_a("app.cAttackParamGimmick") then return false end
-    return attack:get_field("_DamageType") ~= DAMAGE_TYPE_NONE
+    local damage_type = attack:get_field("_DamageType")
+    if damage_type == DAMAGE_TYPE_GESTURE then
+        -- Only a few of these deal damage or inflict a condition
+        return attack:get_field("_Attack") > 0 or attack:get_field("_AttackCond") ~= CONDITION_NONE
+    end
+    return damage_type ~= DAMAGE_TYPE_NONE
 end
 
 -- The game doesn't check stamina when dodging out of a sliding slash (2:35 and 2:39)
