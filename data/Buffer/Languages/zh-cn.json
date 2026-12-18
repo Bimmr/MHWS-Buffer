@@ -241,7 +241,9 @@
     "dual_blades": {
         "title": "双剑",
         "demon_gauge": "鬼人槽全满",
-        "demon_boost": "激活鬼人闪身"
+        "demon_boost": "激活鬼人闪身",
+        "auto_dodge": "自动回避",
+        "auto_dodge_cancel": "取消攻击以自动回避"
     },
 
     "long_sword": {

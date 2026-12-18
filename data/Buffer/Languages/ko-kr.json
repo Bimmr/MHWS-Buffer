@@ -241,7 +241,9 @@
     "dual_blades": {
         "title": "쌍검",
         "demon_gauge": "귀인화 게이지 최대",
-        "demon_boost": "귀인 강화 발동"
+        "demon_boost": "귀인 강화 발동",
+        "auto_dodge": "자동 회피",
+        "auto_dodge_cancel": "공격을 중단하고 자동 회피"
     },
 
     "long_sword": {
