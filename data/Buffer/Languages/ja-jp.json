@@ -241,7 +241,9 @@
     "dual_blades": {
         "title": "双剣",
         "demon_gauge": "鬼人ゲージ最大",
-        "demon_boost": "鬼人強化を発動"
+        "demon_boost": "鬼人強化を発動",
+        "auto_dodge": "自動回避",
+        "auto_dodge_cancel": "攻撃を中断して自動回避"
     },
 
     "long_sword": {

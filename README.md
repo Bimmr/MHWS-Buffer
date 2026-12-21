@@ -49,7 +49,7 @@ Supercharge gameplay with max health, stamina, invincibility, instant cooldowns,
 
 ### Weapon-Specific Buffs
 - **Great Sword** – Charge level, True Charge boost, Instant charge  
-- **Dual Blades** – Full demon gauge, Activate demon boost  
+- **Dual Blades** – Full demon gauge, Activate demon boost, Auto dodge, Cancel attacks to auto dodge  
 - **Long Sword** – Aura level, Max aura gauge, Max spirit gauge  
 - **Hammer** – Charge level, Super charge level, Instant charge  
 - **Hunting Horn** – Unlimited echo bubbles  

@@ -240,7 +240,9 @@
     "dual_blades": {
         "title": "Dual Blades",
         "demon_gauge": "Full demon guage",
-        "demon_boost": "Activate demon boost"
+        "demon_boost": "Activate demon boost",
+        "auto_dodge": "Auto dodge",
+        "auto_dodge_cancel": "Cancel attacks to auto dodge"
     },
 
     "long_sword": {
