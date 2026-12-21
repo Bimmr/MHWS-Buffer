@@ -148,6 +148,7 @@ function Module.add_ui()
     imgui.table_next_column()
 
     changed, Module.data.unlimited_bottles = imgui.checkbox(Language.get(languagePrefix .. "unlimited_bottles"), Module.data.unlimited_bottles)
+    any_changed = any_changed or changed
     if  tetrad_shot_active then
         imgui.same_line()
         Utils.tooltip(Language.get(languagePrefix .. "tetrad_shot_active"))
